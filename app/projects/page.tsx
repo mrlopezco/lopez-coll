@@ -13,8 +13,8 @@ export default function Projects() {
             Projects
           </h1>
           <h2 className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            This is a selection of the h2rojects I have been involved in. Some smaller assignments
-            or pre-sale projects are not being included in this list.
+            This is a selection of the projects I have been involved in. Some smaller assignments or
+            pre-sale projects are not being included in this list.
           </h2>
         </div>
         <div className="container py-12">

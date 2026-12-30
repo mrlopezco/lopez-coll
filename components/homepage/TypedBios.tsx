@@ -41,9 +41,9 @@ const TypedBios = () => {
           </span>
         </li>
         <li>
-          Dynamics 365 Retail{' '}
+          AI for Business Applications{' '}
           <span className="ml-1">
-            <Twemoji emoji="shopping-bags" /> <Twemoji emoji="credit-card" />
+            <Twemoji emoji="robot-face" /> <Twemoji emoji="sparkles" />
           </span>
         </li>
         <li>

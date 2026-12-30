@@ -1,36 +1,35 @@
-import Image from 'next/image'
-import Twemoji from '../Twemoji'
+import Link from '../Link'
+
+const linkClass =
+  'text-primary-500 hover:text-primary-600 dark:text-primary-500 dark:hover:text-primary-700 transition-all duration-300'
 
 const ShortDescription = () => {
   return (
-    <h2 className="mt-4 mb-6">
+    <div className="mt-4 mb-6 space-y-4">
       <p>
-        Not only do I love working with applications, but I also thrive in managing teams, ensuring
-        projects are completed on time and within budget. My international experience spans
-        European, North, and South American countries, always striving to achieve the best results
-        for my clients.
-      </p>
-      {/* <p>
-        My strengths include strong listening skills, the ability to comprehend complex issues,
-        resolving customer issues, and fulfilling business requirements.
-      </p> */}
-      <p>
-        In my spare time, I love to create projects that help others. Such as{' '}
-        <a
-          href="https://biziapps.org"
-          className="text-primary-500 hover:text-primary-600 dark:text-primary-500 dark:hover:text-primary-700 transition-all duration-300"
-          target="_blank"
-        >
-          BiziApps
-        </a>
-        , an application that tracks job opportunities in the Microsoft Business Applications space.
+        I've worked with Microsoft Dynamics for 10 years. Today I lead up to 5 project teams with up
+        to 30 people and design Dynamics 365 Finance & Operations solutions across finance, supply
+        chain, and manufacturing.
       </p>
       <p>
-        On this website you will find articles around the topics I am passionate about. <br />{' '}
-        <br /> For some more information about myself and certificates visit the "About Me" page or
-        download my CV.{' '}
+        I'm also piloting an AI-centric implementation methodology, and I write here about the
+        topics I work on.
       </p>
-    </h2>
+      <p>
+        Take a look at my{' '}
+        <Link href="/projects" className={linkClass}>
+          projects
+        </Link>{' '}
+        and{' '}
+        <span className="whitespace-nowrap">
+          <Link href="/about#certifications" className={linkClass}>
+            certifications
+          </Link>
+          ,
+        </span>{' '}
+        or download my CV.
+      </p>
+    </div>
   )
 }
 

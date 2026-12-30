@@ -5,7 +5,7 @@ const siteMetadata = {
   author: 'Ignacio Lopez Coll',
   headerTitle: 'Ignacio Lopez Coll',
   description:
-    'Ignacio Lopez Colls personal blog, featuring in-depth articles and guides on Microsoft Dynamics 365 Products and ERP Implementations',
+    'Ignacio Lopez Coll is a Senior Solution Architect for Microsoft Dynamics 365 Finance & Operations. Explore his ERP projects, certifications, and articles on Dynamics 365, implementation methodology, and AI.',
   language: 'en-us',
   theme: 'dark',
   siteUrl: process.env.SITE_URL || 'https://ignacio-web.vercel.app',

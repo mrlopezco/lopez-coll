@@ -10,8 +10,16 @@ interface Project {
 
 const projectsData: Project[] = [
   {
+    title: 'Lifting Equipment Manufacturer *confidential*',
+    description: `As Solution Architect, I'm working on the rollout of Dynamics 365 Finance & Operations for a US manufacturer and distributor of ropes, slings, and lifting equipment. The company is part of a larger industrial group. It fabricates custom products in-house at several facilities across the country for customers in construction, manufacturing, and utilities. Most of the work is in manufacturing and supply chain management. Vendor consignment is a large part of the solution: suppliers own inventory held on site until it's consumed. This project is ongoing and confidential.`,
+    role: 'Solution Architect',
+    tags: ['Manufacturing'],
+    imgSrc: '/static/images/projects/confidential3.png',
+    flags: ['america-stars-and-stripes-united-united-states-flag'],
+  },
+  {
     title: 'Field Service Company *confidential*',
-    description: `In my role as Enterprise Architect, I spearheaded the implementation of multiple Dynamics 365 applications for a large-scale field service company operating across all states in the United States. The company, with over 70 locations, employs 3,200 people and generates annual revenue close to 1 billion dollars. My responsibilities included deploying Dynamics 365 Field Service to streamline and optimize service delivery, Dynamics 365 Customer Service to enhance customer engagement and support, and Dynamics 365 Finance & Operations to ensure robust financial management and operational efficiency. Due to the importance of the project, this engagegment is confidential.`,
+    description: `In my role as Enterprise Architect, I spearheaded the implementation of multiple Dynamics 365 applications for a large-scale field service company operating across all states in the United States. The company, with over 70 locations, employs 3,200 people and generates annual revenue close to 1 billion dollars. My responsibilities included deploying Dynamics 365 Field Service to streamline and optimize service delivery, Dynamics 365 Customer Service to enhance customer engagement and support, and Dynamics 365 Finance & Operations to ensure robust financial management and operational efficiency. I also worked on the Azure integrations and middleware that connect these applications. Due to the importance of the project, this engagement is confidential.`,
     role: 'Enterprise Architect',
     tags: ['Field Service'],
     imgSrc: '/static/images/projects/confidential2.png',
