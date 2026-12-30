@@ -27,10 +27,10 @@ const PostSeriesNav = ({
 
   return (
     <div className="py-2 xl:py-8">
-      <h3 className="mb-3 text-xs font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
+      <p className="mb-3 text-xs font-medium tracking-wide text-gray-500 uppercase dark:text-gray-400">
         In this post series <br /> <br />
         <span className="underline underline-offset-2">{seriesName}</span>
-      </h3>
+      </p>
       <ol className="space-y-2">
         {seriesPosts.map((post, index) => {
           const isCurrentPost = post.slug === currentSlug

@@ -17,7 +17,7 @@ That's great in theory. But what does it actually look like?
 
 Welcome to Part 2 of our series. Today, we get practical. We're moving from the _why_ to the _how_. I'm going to show you how to structure your processes and introduce you to your new best friend for any ERP project: Business Process Model and Notation, or BPMN 2.0. Don't worry, this isn't an academic lecture. This is a field guide for project teams.
 
-### Your Project Needs Its Own Process Catalog
+## Your Project Needs Its Own Process Catalog
 
 Before we dive into the details of process modeling, we need to address a critical early-stage decision that sets the foundation for your entire project: creating your project-specific process catalog.
 
@@ -27,7 +27,7 @@ This is where the solution architect or lead architect earns their keep in the e
 
 Think of it this way: the Microsoft catalog has hundreds of processes. Your company probably only cares about 20-30 of them, and even those will need to be tweaked to reflect how _you_ actually do business. The job of the lead architect is to curate, adapt, and structure a process catalog that becomes the single source of truth for what's in scope and how the work will flow.
 
-#### Level Zero: The Process Storyline
+### Level Zero: The Process Storyline
 
 Before you even start drawing detailed BPMN diagrams, you need to define what I call "Level Zero"—the process storyline. This is the narrative arc of your project.
 
@@ -58,7 +58,7 @@ A practical example on how this process catalog looks like, can be found in the 
   caption="Sample Process Catalog for a D365 Finance & Operations with D365 Sales"
 />
 
-### The Big Picture: Your Process Hierarchy
+## The Big Picture: Your Process Hierarchy
 
 Before we draw a single box or arrow, we need to understand how all the processes fit together. Without structure, you just end up with a messy folder of disconnected diagrams. A proper process hierarchy brings order to the chaos.
 
@@ -72,13 +72,13 @@ Think of it like a set of Russian nesting dolls. For our purposes, we work with 
 
 In [Your Process Maps Will Die After Go-Live, Unless You Do This](/blog/your-process-maps-will-die-after-go-live-unless-you-do-this), we'll talk about ownership and how to govern this hierarchy, but for now, just get comfortable with this five-level structure.
 
-### A Quick BPMN 2.0 Tutorial
+## A Quick BPMN 2.0 Tutorial
 
 There are many ways to draw a process, but the industry standard is BPMN 2.0. It provides a common language that everyone from a business stakeholder to a developer can understand.
 
 The good news? You only need to know a few basic symbols to be effective.
 
-#### The Anatomy of a Good Diagram
+### The Anatomy of a Good Diagram
 
 Every good process diagram tells a simple story. It has a beginning, a middle, and an end. Here are the core BPMN best practices to follow:
 
@@ -97,7 +97,7 @@ If you want to learn more on how to diagram with BPMN, I can only recommend [Cam
   caption="Sample Process from the Camunda Cheat Sheet"
 />
 
-### The #1 Mistake: Getting the Process Detail Level Wrong
+## The #1 Mistake: Getting the Process Detail Level Wrong
 
 I've reviewed hundreds of process diagrams, and the most common of all BPMN common mistakes is an incorrect process detail level. Teams either stay too high-level to be useful or get so detailed that the diagram becomes unreadable and impossible to maintain.
 
@@ -121,13 +121,13 @@ This is wrong. These are Level 5 work instructions—the click-by-click steps th
 
 If "Product is created in Dynamics 365" has significant complexity, you might model it as a Level 4 subprocess _within_ your Level 3 diagram—shown as a single collapsed box with a plus symbol—but you still wouldn't show every field and click.
 
-#### How to Find the Right Level of Detail
+### How to Find the Right Level of Detail
 
 A task in your Level 3 process diagram should represent a logical unit of work performed by one role, typically in one sitting, that results in a clear business outcome. If you are describing _where to click_, you've crossed from Level 3 into Level 5 territory, and that's too deep.
 
 Use Level 4 subprocesses when you need to group related steps for clarity, but keep them collapsed in your main view. The detailed "how to click" belongs in Level 5 work instructions—separate documents that your training team will love you for keeping separate.
 
-### A Quick, Honest Take on Tools
+## A Quick, Honest Take on Tools
 
 Okay, let's talk about process documentation tools. Listen, I've tried dozens of business process modeling tools over the years. Here's my hot take.
 
@@ -141,7 +141,7 @@ For everything else, from mid-size to large enterprise ERP projects, I have foun
   caption="Dashboard of the tool Gluu.biz"
 />
 
-### Building on a Solid Foundation
+## Building on a Solid Foundation
 
 You now have the building blocks. You understand how to structure your work with a process hierarchy and how to model a clear, effective process using the basics of BPMN 2.0. Most importantly, you know the most common trap—going into too much detail—and how to avoid it.
 
