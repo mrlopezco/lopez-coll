@@ -1,7 +1,7 @@
 ---
 title: 'AP Invoice Automation in Dynamics 365 Finance: Three Architectures'
 date: '2026-12-30'
-lastmod: '2026-12-30'
+lastmod: '2027-01-02'
 tags: ['D365 Finance', 'Azure', 'AI']
 draft: true
 layout: PostLayout
@@ -109,8 +109,6 @@ This diagram shows the logical sequence. The actual timing varies. Some invoices
 
 ## Three Ways to Implement the Process
 
-Each option below follows the same structure. The architecture diagrams share one layout, so a component that moves, changes, or appears stands out. Product logos identify Microsoft services. The numbers refer to the eight process steps, and the color of each tile shows who provides the component. Dashed purple elements mark custom components that the project team would build.
-
 ### Option A: Microsoft Invoice Capture
 
 #### Solution Overview
@@ -139,7 +137,7 @@ Here the standard business checks happen before the custom AI step, because Invo
 
 #### User Interaction and Exceptions
 
-This is where Option A differs most from the others. Recognition errors are fixed before transfer in a review interface hosted in Power Platform. It is a capable interface: it highlights the source of a field on the document, offers lookups from F&O, and can learn from corrections.
+This is where Option A differs most from the others. Recognition errors are fixed before transfer in a review interface hosted in Power Platform. It is a capable interface: it highlights the source of a field on the document, offers lookups from F&O, and can learn from corrections. But it is still in the Power Platform and not fully embedded in D365 F&O.
 
 After transfer, clerks continue in F&O. A tile on the F&O home page opens Invoice Capture, but users still move between two applications. If the requirement is that _all_ review happens inside F&O, this design falls short.
 
@@ -253,9 +251,9 @@ If these services are new to you, my [Azure guide for functional architects](/bl
 
 #### User Interaction and Exceptions
 
-AP clerks mostly stay in F&O. The standard Pending vendor invoices page has a side-by-side attachment viewer, and the Vendor invoice center workspace lists invoices that dropped out of automation.
+AP clerks mostly stay in F&O. The standard Pending vendor invoices page has a side-by-side attachment viewer. When the preview feature for the new Vendor invoice center is enabled, that workspace lists invoices that dropped out of automation.
 
-Two details need design work. First, imported invoices enter automated processing by default and can't be edited while they are in it. An invoice with an open AI finding therefore needs a deliberate way to be held and to show that finding to the clerk. Second, an invoice without a required value, such as the invoice number, can't be created at all.
+Two details need design work. First, when vendor invoice automation is enabled, imported invoices enter automated processing and can't be edited while they are in it. An invoice with an open AI finding therefore needs a deliberate way to be held and to show that finding to the clerk. Second, an invoice without a required value, such as the invoice number, can't be created at all.
 
 F&O does offer a page for vendor invoices that failed to import through data management. Microsoft notes that the attachment isn't displayed there when the invoice has problems. For a proper pre-import review with the PDF alongside, I expect a lightweight custom intake workspace.
 
@@ -496,7 +494,7 @@ The price of recognition is one line in the budget. Total cost also includes AI 
 
 According to Microsoft Learn, Dynamics 365 Finance customers get 100 Invoice Capture transactions per tenant per month. Additional capacity is listed at USD 300 for 1,000 transactions per month. Unused transactions expire, so you have to buy for your peak month [2]. Users without a full Finance license also need a Power Apps license. The actual price depends on your agreement, and the standard functionality can save money on development and maintenance.
 
-Document Intelligence is billed per page. The pay-as-you-go list price for prebuilt models in the East US region is USD 10 per 1,000 pages [6]. On top of that come the Azure integration services and the AI validation, which is typically billed per token in Azure OpenAI.
+Document Intelligence is billed per page. When I checked in December 2026, the pay-as-you-go list price for prebuilt models in the East US region was USD 10 per 1,000 pages [6]. Confirm the current list price before you budget, because Azure list prices change. On top of that come the Azure integration services and the AI validation, which is typically billed per token in Azure OpenAI.
 
 PaddleOCR has no OCR license fee, so its running cost depends on how you host it. Processing on CPUs may be economical for some workloads, while a dedicated GPU can raise costs significantly. For the LLM, you either pay per token through a managed service or pay for the compute that runs your own model.
 

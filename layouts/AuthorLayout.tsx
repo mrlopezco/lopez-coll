@@ -78,7 +78,7 @@ export default function AuthorLayout({ content }: Props) {
       </header>
 
       <Section id="story" title="My story">
-        <div className="max-w-3xl space-y-4 text-lg leading-8 text-gray-600 dark:text-gray-400">
+        <div className="space-y-4 text-lg leading-8 text-gray-600 dark:text-gray-400">
           {story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

@@ -9,7 +9,7 @@ export interface Experience {
 }
 
 export const profile = {
-  title: 'Senior Solution Architect, Dynamics 365',
+  title: 'Senior Solution Architect',
   location: 'Calgary, Canada',
   intro:
     'I lead Dynamics 365 Finance & Operations implementations at Hitachi Solutions Canada and design the solutions my teams deliver.',

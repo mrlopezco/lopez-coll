@@ -22,17 +22,46 @@ function Badge({ cert, size }: { cert: Certification; size: number }) {
 
 function Meta({ cert }: { cert: Certification }) {
   return (
-    <p className="text-sm text-gray-500 dark:text-gray-400">
-      {cert.issuer}
-      {cert.code && (
-        <>
-          {' · '}
+    <div className="space-y-0.5">
+      <p className="text-sm text-gray-500 dark:text-gray-400">
+        {cert.issuer}
+        {cert.code && (
+          <>
+            {' · '}
+            <span className="font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
+              {cert.code}
+            </span>
+          </>
+        )}
+      </p>
+      {cert.credentialNumber && (
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Certification number:{' '}
           <span className="font-medium whitespace-nowrap text-gray-700 dark:text-gray-300">
-            {cert.code}
+            {cert.credentialNumber}
           </span>
-        </>
+        </p>
       )}
-    </p>
+      {cert.earnedOn && (
+        <p className="text-sm text-gray-500 dark:text-gray-400">Earned on: {cert.earnedOn}</p>
+      )}
+    </div>
+  )
+}
+
+function CredentialLink({ cert }: { cert: Certification }) {
+  if (!cert.href) {
+    return null
+  }
+
+  return (
+    <Link
+      href={cert.href}
+      className="text-primary-600 hover:text-primary-500 dark:text-primary-500 dark:hover:text-primary-700 inline-block text-sm font-medium transition-colors"
+      aria-label={`${cert.title} on Microsoft Learn`}
+    >
+      View on Microsoft Learn &rarr;
+    </Link>
   )
 }
 
@@ -59,15 +88,7 @@ export default function Certifications() {
                 {cert.title}
               </h3>
               <p className="text-gray-600 dark:text-gray-400">{cert.description}</p>
-              {cert.href && (
-                <Link
-                  href={cert.href}
-                  className="text-primary-600 hover:text-primary-500 dark:text-primary-500 dark:hover:text-primary-700 inline-block text-sm font-medium transition-colors"
-                  aria-label={`${cert.title} on Microsoft Learn`}
-                >
-                  View on Microsoft Learn &rarr;
-                </Link>
-              )}
+              <CredentialLink cert={cert} />
             </div>
           </li>
         ))}
@@ -76,14 +97,15 @@ export default function Certifications() {
         {certifications.map((cert) => (
           <li
             key={cert.title}
-            className="flex items-center gap-4 rounded-md border border-gray-200 p-4 dark:border-gray-700"
+            className="flex items-start gap-4 rounded-md border border-gray-200 p-4 dark:border-gray-700"
           >
             <Badge cert={cert} size={44} />
-            <div>
+            <div className="space-y-1">
               <h3 className="leading-6 font-semibold text-gray-900 dark:text-gray-100">
                 {cert.title}
               </h3>
               <Meta cert={cert} />
+              <CredentialLink cert={cert} />
             </div>
           </li>
         ))}

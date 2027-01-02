@@ -1,16 +1,18 @@
 ---
 name: write-blog-article
-description: Researches, drafts, validates, revises, and approves blog articles for the Lopez Coll blog as MDX files in data/blog, matching the style of published posts and using the Microsoft Learn MCP server for research and fact-checking. Use when the user asks to write, draft, outline, revise, edit, or approve a blog post, article, or post series.
+description: Researches, drafts, validates, revises, and approves blog articles for the Lopez Coll blog as MDX files in data/blog, matching the style guide and using the Microsoft Learn MCP server for research and fact-checking. Use when the user asks to write, draft, outline, revise, edit, or approve a blog post, article, or post series.
 ---
 
 # Write a blog article
 
-Write articles for Ignacio Lopez Coll's blog that look and read like the posts already published in `data/blog`. The published posts are the main reference.
+Write articles for Ignacio Lopez Coll's blog that follow the style guide. Recent practitioner posts are the voice and structure model. Older published posts are fact sources, not drafting templates. Do not rewrite published posts unless the user asks.
 
 Read both guides before writing:
 
-- [style-guide.md](style-guide.md): audience, voice, structure, SEO, sources, and reference posts.
+- [style-guide.md](style-guide.md): audience, voice, structure, frameworks, SEO, sources, and reference posts.
 - [mdx-format.md](mdx-format.md): file template, frontmatter, components, and MDX pitfalls.
+
+After a draft or revision, run the [review-blog-article](../review-blog-article/SKILL.md) skill unless the user asked to skip review.
 
 Run all commands from the repository root. Paths in backticks are relative to the repository root.
 
@@ -30,10 +32,11 @@ Take the topic and notes from the user. A goal and keywords are optional.
 - If the user gave no keywords, choose two to four specific search phrases a Dynamics 365 practitioner would use, and list them in the review message.
 - If the notes are too thin to show the user's angle or opinion, ask a few focused questions in one round before writing. Ask what the reader should take away, what the user thinks about it, and whether they have a real project example.
 - If the notes are sufficient, start working without further questions.
+- Write the article's claim in one sentence before drafting. Choose the article type and framework from the style guide.
 
 ### 2. Study existing posts
 
-- Pick the article type in the style guide and read one or two of its reference posts in full. Match their voice, pacing, and structure.
+- Pick the article type in the style guide and read one or two of its reference posts in full. Match voice and pacing from recent practitioner posts. Follow this guide for structure, even if an older post does it differently.
 - Scan the titles and summaries in `data/blog` for related posts. Note any overlap with the new topic and any posts worth linking to.
 - Collect the tags already in use with `rg -N --no-filename '^tags:' data/blog`.
 - Read `data/authors/default.mdx` for the author's background.
@@ -49,6 +52,8 @@ If Microsoft Learn contradicts the user's notes, stop and ask the user how to ha
 Write the article to `data/blog/<slug>.mdx` using the template in the format guide, with `draft: true` and today's date. Never overwrite an existing file.
 
 Keep placeholders, notes to the user, and image suggestions out of the file. Put them in the review message.
+
+Put the article's claim in the opening. If the article compares options, include the decision rule later in the post. Do not open an architecture comparison with a product pick when the user's purpose is to show how an architect evaluates native, Azure, and open-source options.
 
 Add Mermaid diagrams on your own initiative, wherever they help the reader. See [Diagrams](#diagrams).
 
@@ -84,16 +89,20 @@ yarn contentlayer2 build
 - The length fits the user's request or the range in the style guide.
 - Every business process that involves several roles has a swimlane diagram, and the diagrams match the text.
 
-### 6. Ask for review
+**Self-check.** Run the pre-publish self-check in the style guide. Fix what the draft itself can fix: a buried opening, a missing decision rule, a recap close, withheld material, unfinished sentences, and duplicated paragraphs.
 
-Reply briefly with:
+### 6. Hand off to review
+
+Unless the user asked to skip review, follow [review-blog-article](../review-blog-article/SKILL.md). Do not apply review fixes until the user chooses which finding IDs to implement. Do not set `draft: false`.
+
+Then reply briefly with:
 
 - The file path and the preview URL `http://localhost:3000/blog/<slug>`, which needs `yarn dev` running.
 - The keywords used, if you chose them.
 - Claims you could not confirm, recommendations you added, and any overlap with existing posts.
 - The diagrams you added and any assumptions you made in them, such as which role owns a step.
 - Places where a real example or a screenshot would help.
-- A request for feedback or approval.
+- The review findings, and a request for which finding IDs to implement, or for feedback or approval.
 
 The user previews drafts with `yarn dev`. That server does not rebuild content on its own, so always run `yarn contentlayer2 build` after changing an article. The running preview then picks up the change. If the user edits the file by hand, they need to run the same command.
 
@@ -154,6 +163,7 @@ A link to a part that is still a draft is broken in production. When the user ap
 2. Change only what the feedback asks for. Keep the rest of the text, the user's own edits, the voice, and the SEO focus.
 3. Keep the title and summary unless the feedback affects them. Update any diagram the change affects.
 4. Run the validation checks and report what changed.
+5. Unless the user asked to skip review, run [review-blog-article](../review-blog-article/SKILL.md) and wait for the user to choose findings before applying review fixes.
 
 For a published post (`draft: false`):
 
@@ -167,9 +177,10 @@ For a draft, you may rename the file when the title changes. Update its image fo
 
 When the user approves a draft:
 
-1. Set `draft: false`.
-2. Set `date` and `lastmod` to today's date, unless the user chose a specific date.
-3. Run `yarn contentlayer2 build`.
-4. Confirm that the article is ready and that it has not been committed.
+1. Confirm the article has been reviewed, unless the user said to skip review. If it has not been reviewed, run [review-blog-article](../review-blog-article/SKILL.md) first and wait for the user.
+2. Set `draft: false`.
+3. Set `date` and `lastmod` to today's date, unless the user chose a specific date.
+4. Run `yarn contentlayer2 build`.
+5. Confirm that the article is ready and that it has not been committed.
 
 Commit or push only when the user asks. Work on the `develop` branch, and include only the article, its images and attachments, and `app/tag-data.json`. A local build also counts drafts in `app/tag-data.json`. If other drafts exist, mention that before committing.
