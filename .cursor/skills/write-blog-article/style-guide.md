@@ -97,6 +97,7 @@ The four "BPM for D365" posts:
 - Use bold mainly for list labels (`- **Clear Ownership:** ...`), menu paths, and buttons (`**General ledger > Ledger setup**`). Avoid bolding whole sentences or scattered terms.
 - Use italics sparingly, for the occasional emphasized word.
 - Put code, queries, and prompts in fenced code blocks.
+- Use Mermaid diagrams generously to explain processes, architectures, and plans. Show business processes with several roles as swimlane diagrams.
 
 ## SEO
 

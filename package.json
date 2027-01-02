@@ -9,10 +9,14 @@
     "serve": "node ./scripts/enforce-yarn.cjs && next start",
     "analyze": "node ./scripts/enforce-yarn.cjs && cross-env ANALYZE=true next build",
     "lint": "node ./scripts/enforce-yarn.cjs && eslint --fix app components lib layouts scripts --no-error-on-unmatched-pattern",
+    "check:diagrams": "node ./scripts/enforce-yarn.cjs && node ./scripts/check-diagrams.mjs",
+    "test:diagrams": "node ./scripts/enforce-yarn.cjs && node --test ./lib/mermaid/mermaid.test.mjs",
     "prepare": "husky"
   },
   "dependencies": {
     "@headlessui/react": "2.2.10",
+    "@mermaid-js/core": "13.0.0",
+    "@mermaid-js/layout-grid": "13.0.0",
     "@next/bundle-analyzer": "^16.5.3",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
@@ -23,6 +27,7 @@
     "github-slugger": "^2.0.0",
     "hast-util-from-html-isomorphic": "^2.0.0",
     "lodash": "^4.18.1",
+    "mermaid": "13.0.0",
     "next": "^16.5.3",
     "next-contentlayer2": "0.5.8",
     "next-themes": "^0.4.6",

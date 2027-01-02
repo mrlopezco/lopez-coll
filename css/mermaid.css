@@ -1,0 +1,971 @@
+/* House style for Mermaid diagrams. lib/mermaid/svg.mjs maps Mermaid's colors
+   onto these --mm-* tokens and prefixes every SVG class with mm-. */
+
+.mm-figure-wrap {
+  --mm-bg: #fbfcfe;
+  --mm-frame: #e2e6ef;
+  --mm-ink: #1f2433;
+  --mm-muted: #5d6578;
+  --mm-line: #6b7389;
+  --mm-lifeline: #c3c9d8;
+  --mm-accent: #212e87;
+  --mm-on-accent: #ffffff;
+  --mm-focus: #3f63c9;
+
+  --mm-fill: #ffffff;
+  --mm-stroke: #8a93ab;
+  --mm-text: #1f2433;
+
+  --mm-group: #f2f4f9;
+  --mm-group-alt: #e9ecf4;
+  --mm-group-head: #e6eaf3;
+  --mm-group-stroke: #cfd5e2;
+  --mm-group-text: #3a4258;
+
+  --mm-lane: #f7f8fc;
+  --mm-lane-alt: #f0f2f8;
+  --mm-lane-head: #212e87;
+  --mm-lane-seam: #4a56a6;
+  --mm-lane-text: #ffffff;
+  --mm-lane-stroke: #d6dbe7;
+
+  --mm-label: #ffffff;
+  --mm-label-stroke: #d6dbe7;
+  --mm-label-text: #3f475c;
+
+  --mm-row: #ffffff;
+  --mm-row-alt: #f6f7fb;
+  --mm-note: #fdf8e7;
+  --mm-note-stroke: #e2cf8f;
+  --mm-note-text: #57491c;
+
+  --mm-decision: #fdf6dc;
+  --mm-decision-stroke: #c29a2a;
+  --mm-decision-text: #4d3c0c;
+  --mm-start: #e3f6f1;
+  --mm-start-stroke: #1f7765;
+  --mm-end: #fbeaea;
+  --mm-end-stroke: #b23a48;
+
+  --mm-band: #f1f3f9;
+  --mm-band-alt: #fbfcfe;
+  --mm-band-off: #e6e9f1;
+  --mm-grid: #dfe3ed;
+  --mm-active-fill: #d9f3ec;
+  --mm-active-stroke: #1f8a73;
+  --mm-done-fill: #e8eaef;
+  --mm-done-stroke: #9aa1b1;
+  --mm-crit-fill: #fbe3e5;
+  --mm-crit-stroke: #c2414f;
+
+  /* Product logos sit directly on the light tile. */
+  --mm-logo-plate: transparent;
+
+  --mm-tint: 50%;
+  --mm-shadow: 0 1px 2px rgb(20 28 60 / 0.06);
+
+  margin: 2rem 0;
+  color: var(--mm-ink);
+  font-family: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.dark .mm-figure-wrap {
+  --mm-bg: #1e2030;
+  --mm-frame: #32364d;
+  --mm-ink: #e3e7f5;
+  --mm-muted: #a2a9c3;
+  --mm-line: #8d96b5;
+  --mm-lifeline: #454b68;
+  --mm-accent: #7aa2f7;
+  --mm-on-accent: #141726;
+  --mm-focus: #96b8fa;
+
+  --mm-fill: #272a3d;
+  --mm-stroke: #6c7596;
+  --mm-text: #e3e7f5;
+
+  --mm-group: #23263a;
+  --mm-group-alt: #292c42;
+  --mm-group-head: #2e3249;
+  --mm-group-stroke: #3d4260;
+  --mm-group-text: #c3c9e0;
+
+  --mm-lane: #212436;
+  --mm-lane-alt: #25283c;
+  --mm-lane-head: #2c3a8f;
+  --mm-lane-seam: #4b59b0;
+  --mm-lane-text: #eef2ff;
+  --mm-lane-stroke: #383d58;
+
+  --mm-label: #2a2e44;
+  --mm-label-stroke: #424866;
+  --mm-label-text: #c9cfe4;
+
+  --mm-row: #22253a;
+  --mm-row-alt: #272a40;
+  --mm-note: #332f25;
+  --mm-note-stroke: #7d6c3e;
+  --mm-note-text: #eadcb2;
+
+  --mm-decision: #3a3322;
+  --mm-decision-stroke: #d4ad4a;
+  --mm-decision-text: #f3e3b5;
+  --mm-start: #1d3a37;
+  --mm-start-stroke: #34c7a9;
+  --mm-end: #3d252f;
+  --mm-end-stroke: #ee7d8a;
+
+  --mm-band: #25283b;
+  --mm-band-alt: #1e2030;
+  --mm-band-off: #2c3046;
+  --mm-grid: #343852;
+  --mm-active-fill: #1d3d3a;
+  --mm-active-stroke: #34c7a9;
+  --mm-done-fill: #2c2f40;
+  --mm-done-stroke: #626a85;
+  --mm-crit-fill: #45262f;
+  --mm-crit-stroke: #ee7d8a;
+
+  /* Logos are drawn for light backgrounds, so give them one inside the tile. */
+  --mm-logo-plate: #eef1f8;
+
+  --mm-tint: 40%;
+  --mm-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+/* Semantic classes: fill, border, text. */
+
+/* ER entities and gantt bars share the blue palette by default. */
+.mm-c-automated,
+.mm-c-standard,
+.mm-svg.mm-er .mm-node:not([class*='mm-c-']),
+.mm-svg.mm-gantt {
+  --mm-fill: #e8effe;
+  --mm-stroke: #4f7fe0;
+  --mm-text: #1b3470;
+}
+.mm-c-manual,
+.mm-c-human {
+  --mm-fill: #fdeedd;
+  --mm-stroke: #d97a2b;
+  --mm-text: #6e3508;
+}
+.mm-c-mixed {
+  --mm-fill: #f1ebe2;
+  --mm-stroke: #9c7f5c;
+  --mm-text: #4f3c26;
+}
+.mm-c-erp {
+  --mm-fill: #e1e4f6;
+  --mm-stroke: #212e87;
+  --mm-text: #191f52;
+}
+.mm-c-custom {
+  --mm-fill: #f1eafa;
+  --mm-stroke: #8b55c9;
+  --mm-text: #4a2479;
+}
+.mm-c-opensource {
+  --mm-fill: #e0f4ec;
+  --mm-stroke: #23937a;
+  --mm-text: #124f42;
+}
+.mm-c-external {
+  --mm-fill: #ffffff;
+  --mm-stroke: #7d8494;
+  --mm-text: #343a48;
+}
+.mm-c-storage {
+  --mm-fill: #e7ecf1;
+  --mm-stroke: #64788e;
+  --mm-text: #2c3a4a;
+}
+.mm-c-interface {
+  --mm-fill: #fbf3d5;
+  --mm-stroke: #bf9418;
+  --mm-text: #5a4406;
+}
+.mm-c-done {
+  --mm-fill: var(--mm-done-fill);
+  --mm-stroke: var(--mm-done-stroke);
+}
+.mm-c-active {
+  --mm-fill: var(--mm-active-fill);
+  --mm-stroke: var(--mm-active-stroke);
+}
+.mm-c-crit {
+  --mm-fill: var(--mm-crit-fill);
+  --mm-stroke: var(--mm-crit-stroke);
+}
+
+.dark .mm-c-automated,
+.dark .mm-c-standard,
+.dark .mm-svg.mm-er .mm-node:not([class*='mm-c-']),
+.dark .mm-svg.mm-gantt {
+  --mm-fill: #263352;
+  --mm-stroke: #7aa2f7;
+  --mm-text: #dbe6ff;
+}
+.dark .mm-c-manual,
+.dark .mm-c-human {
+  --mm-fill: #3f2e24;
+  --mm-stroke: #f0a05a;
+  --mm-text: #fbdcc0;
+}
+.dark .mm-c-mixed {
+  --mm-fill: #36302b;
+  --mm-stroke: #bfa585;
+  --mm-text: #ece0d0;
+}
+.dark .mm-c-erp {
+  --mm-fill: #272c6b;
+  --mm-stroke: #8f9cf5;
+  --mm-text: #e6e9ff;
+}
+.dark .mm-c-custom {
+  --mm-fill: #352a4c;
+  --mm-stroke: #bb9af7;
+  --mm-text: #eadfff;
+}
+.dark .mm-c-opensource {
+  --mm-fill: #1d3a37;
+  --mm-stroke: #34c7a9;
+  --mm-text: #cdf3ea;
+}
+.dark .mm-c-external {
+  --mm-fill: #1e2030;
+  --mm-stroke: #8a90a6;
+  --mm-text: #d5d9e6;
+}
+.dark .mm-c-storage {
+  --mm-fill: #2c3443;
+  --mm-stroke: #8ea3bb;
+  --mm-text: #dce5ef;
+}
+.dark .mm-c-interface {
+  --mm-fill: #3b3420;
+  --mm-stroke: #e0b84a;
+  --mm-text: #f6e7b8;
+}
+
+/* ---------------------------------------------------------------- frame */
+
+.mm-figure {
+  margin: 0;
+}
+
+.mm-frame {
+  position: relative;
+  background: var(--mm-bg);
+  border: 1px solid var(--mm-frame);
+  border-radius: 14px;
+  box-shadow: var(--mm-shadow);
+  overflow: hidden;
+}
+
+.mm-scroll {
+  overflow-x: auto;
+  padding: 44px 18px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mm-group-stroke) transparent;
+  /* Grid and flex parents must not grow with the diagram. */
+  contain: inline-size;
+}
+
+.mm-scroll:focus-visible,
+.mm-stage:focus-visible {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: -2px;
+}
+
+.mm-canvas {
+  line-height: normal;
+}
+
+.mm-inline {
+  width: 100%;
+  max-width: var(--mm-width);
+  min-width: var(--mm-min-width);
+  margin: 0 auto;
+}
+
+.mm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  letter-spacing: normal;
+  text-rendering: geometricPrecision;
+}
+
+.mm-svg [font-weight='bold'],
+.mm-svg [font-weight='700'] {
+  font-weight: 600;
+}
+
+.mm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mm-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.mm-button:hover:not([aria-disabled='true']) {
+  background: var(--mm-group-head);
+  color: var(--mm-ink);
+}
+
+.mm-button:focus-visible {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: 1px;
+}
+
+.mm-button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mm-expand {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  background: var(--mm-bg);
+  border-color: var(--mm-frame);
+}
+
+.mm-hint {
+  margin: 0;
+  padding: 0 16px 12px;
+  font-size: 0.8rem;
+  color: var(--mm-muted);
+  text-align: center;
+}
+
+.mm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 12px 18px;
+  list-style: none;
+  border-top: 1px solid var(--mm-frame);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--mm-muted);
+}
+
+.mm-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.mm-swatch {
+  flex: none;
+  width: 20px;
+  height: 14px;
+  border: 1.5px solid var(--mm-stroke);
+  border-radius: 4px;
+  background: var(--mm-fill);
+}
+
+.mm-swatch.mm-dashed {
+  border-style: dashed;
+}
+
+.mm-swatch-edge {
+  flex: none;
+  width: 28px;
+  height: 12px;
+  overflow: visible;
+}
+
+.mm-swatch-line {
+  fill: none;
+  stroke: var(--mm-line);
+  stroke-width: 1.5;
+}
+
+.mm-swatch-head {
+  fill: var(--mm-line);
+}
+
+.mm-edge-dotted .mm-swatch-line {
+  stroke-dasharray: 4 3;
+}
+
+.mm-edge-thick .mm-swatch-line {
+  stroke-width: 3;
+}
+
+.mm-caption {
+  margin: 0.75rem auto 0;
+  max-width: 42rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+  text-align: center;
+}
+
+.dark .mm-caption {
+  color: #9ca3af;
+}
+
+/* ---------------------------------------------------------------- full screen */
+
+.mm-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--mm-bg);
+  color: var(--mm-ink);
+  overflow: hidden;
+}
+
+.mm-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-dialog::backdrop {
+  background: var(--mm-bg);
+}
+
+.mm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--mm-frame);
+}
+
+.mm-toolbar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.mm-toolbar-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.mm-toolbar .mm-button {
+  width: 36px;
+  height: 36px;
+  border-color: var(--mm-frame);
+}
+
+.mm-zoom {
+  min-width: 3.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mm-muted);
+}
+
+.mm-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  cursor: grab;
+  scroll-behavior: auto;
+}
+
+.mm-stage:active {
+  cursor: grabbing;
+}
+
+.mm-stage-inner {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 40px;
+  user-select: none;
+}
+
+.mm-stage-inner .mm-canvas {
+  flex: none;
+  margin: auto;
+}
+
+.mm-dialog-footer {
+  border-top: 1px solid var(--mm-frame);
+  padding: 12px 16px;
+  max-height: 25dvh;
+  overflow-y: auto;
+}
+
+.mm-dialog-footer .mm-legend {
+  border: 0;
+  padding: 0;
+}
+
+.mm-dialog-footer .mm-caption:first-child {
+  margin-top: 0;
+}
+
+/* Below the xl breakpoint the post column is narrower, so diagrams within the
+   820px budget may shrink a little further before they scroll. */
+@media (640px < width < 1280px) {
+  .mm-scroll {
+    padding-inline: 12px;
+  }
+  .mm-inline {
+    min-width: calc(var(--mm-width) * 0.76);
+  }
+}
+
+@media (max-width: 640px) {
+  .mm-scroll {
+    padding: 44px 12px 16px;
+  }
+  .mm-stage-inner {
+    padding: 16px;
+  }
+  .mm-toolbar {
+    padding: 8px 10px;
+  }
+  .mm-zoom {
+    min-width: 2.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------------------------------------------------------------- shared shapes */
+
+.mm-svg .mm-node {
+  fill: var(--mm-text);
+}
+
+.mm-svg .mm-edgeLabel rect {
+  stroke: var(--mm-label-stroke);
+}
+
+.mm-svg .mm-flowchartTitleText,
+.mm-svg .mm-statediagramTitleText,
+.mm-svg .mm-erDiagramTitleText,
+.mm-svg .mm-sequenceTitle,
+.mm-svg .mm-timeline-title,
+.mm-svg .mm-titleText {
+  font-weight: 600;
+  fill: var(--mm-ink);
+}
+
+.mm-svg :is(.mm-node, .mm-cluster, .mm-box).mm-dashed > :is(rect, path, polygon, circle, ellipse),
+.mm-svg .mm-swimlane.mm-dashed > .mm-swimlane-body,
+.mm-svg .mm-dashed > .mm-outline,
+.mm-svg rect.mm-highlight.mm-dashed,
+.mm-svg .mm-participant.mm-dashed :is(rect, path, g).mm-actor,
+.mm-svg .mm-participant.mm-dashed .mm-actor-man circle {
+  stroke-dasharray: 6 4;
+  stroke-width: 1.75;
+}
+
+.mm-svg .mm-edge-pattern-dotted > path:not(.mm-marker),
+.mm-svg .mm-edge-pattern-dashed > path:not(.mm-marker),
+.mm-svg .mm-messageLine1 {
+  stroke-dasharray: 5 4;
+}
+
+/* Groups take a lighter tint of their class color. */
+.mm-svg .mm-cluster[class*='mm-c-'],
+.mm-svg .mm-statediagram-cluster[class*='mm-c-'],
+.mm-svg .mm-box[class*='mm-c-'] {
+  --mm-group: color-mix(in srgb, var(--mm-fill) var(--mm-tint), var(--mm-bg));
+  --mm-group-alt: color-mix(in srgb, var(--mm-fill) 80%, var(--mm-bg));
+  --mm-group-head: var(--mm-fill);
+  --mm-group-stroke: color-mix(in srgb, var(--mm-stroke) 60%, var(--mm-bg));
+  --mm-group-text: var(--mm-text);
+}
+
+.mm-svg .mm-dashed > :is(.mm-composite-rule, .mm-divider) {
+  stroke-dasharray: none;
+}
+
+.mm-svg .mm-cluster.mm-dashed,
+.mm-svg .mm-statediagram-cluster.mm-dashed {
+  --mm-group-stroke: var(--mm-stroke);
+}
+
+.mm-svg .mm-box.mm-dashed {
+  --mm-group-stroke: color-mix(in srgb, var(--mm-stroke) 55%, var(--mm-bg));
+}
+
+.mm-svg .mm-box.mm-dashed > rect {
+  stroke-width: 1.25;
+}
+
+/* ---------------------------------------------------------------- flowchart */
+
+.mm-svg .mm-decision:not([class*='mm-c-']) {
+  --mm-fill: var(--mm-decision);
+  --mm-stroke: var(--mm-decision-stroke);
+  --mm-text: var(--mm-decision-text);
+}
+
+.mm-svg .mm-start:not([class*='mm-c-']) {
+  --mm-fill: var(--mm-start);
+  --mm-stroke: var(--mm-start-stroke);
+}
+
+.mm-svg .mm-end:not([class*='mm-c-']) {
+  --mm-fill: var(--mm-end);
+  --mm-stroke: var(--mm-end-stroke);
+}
+
+.mm-svg .mm-end > circle {
+  stroke-width: 3.5;
+}
+
+.mm-svg .mm-edge-thickness-thick > path:not(.mm-marker) {
+  stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- swimlane */
+
+.mm-svg .mm-swimlane-body {
+  fill: var(--mm-lane);
+  stroke: var(--mm-lane-stroke);
+}
+
+.mm-svg .mm-lane-odd .mm-swimlane-body {
+  fill: var(--mm-lane-alt);
+}
+
+.mm-svg .mm-swimlane-title {
+  fill: var(--mm-lane-head);
+  stroke: var(--mm-lane-seam);
+}
+
+.mm-svg .mm-swimlane-label {
+  fill: var(--mm-lane-text);
+}
+
+.mm-svg .mm-cluster.mm-swimlane[class*='mm-c-'] {
+  --mm-lane: var(--mm-group);
+  --mm-lane-alt: var(--mm-group);
+  --mm-lane-head: var(--mm-fill);
+  --mm-lane-text: var(--mm-text);
+  --mm-lane-stroke: var(--mm-group-stroke);
+}
+
+.mm-svg .mm-cluster.mm-swimlane[class*='mm-c-'] .mm-swimlane-title {
+  stroke: var(--mm-group-stroke);
+}
+
+/* ---------------------------------------------------------------- state */
+
+.mm-svg .mm-statediagram-cluster .mm-outer {
+  stroke: none;
+}
+
+.mm-svg .mm-statediagram-cluster .mm-divider {
+  stroke: var(--mm-lifeline);
+  stroke-dasharray: 5 5;
+}
+
+.mm-svg .mm-state-end {
+  fill: var(--mm-bg);
+  stroke-width: 1.5;
+}
+
+.mm-svg .mm-end-state-inner {
+  fill: var(--mm-line);
+  stroke: none;
+}
+
+.mm-svg .mm-choice {
+  fill: var(--mm-decision);
+  stroke: var(--mm-decision-stroke);
+}
+
+.mm-svg .mm-statediagram-state > .mm-divider {
+  stroke: var(--mm-stroke);
+  stroke-width: 1;
+}
+
+.mm-svg .mm-state-title {
+  font-weight: 600;
+}
+
+.mm-svg .mm-statediagram-note rect {
+  rx: 6px;
+}
+
+.mm-svg .mm-fork-join {
+  rx: 3px;
+}
+
+/* ---------------------------------------------------------------- er */
+
+.mm-svg .mm-name {
+  font-weight: 600;
+}
+
+.mm-svg.mm-er .mm-divider {
+  stroke: var(--mm-grid);
+  stroke-width: 1;
+}
+
+.mm-svg.mm-er .mm-head-rule {
+  stroke: color-mix(in srgb, var(--mm-stroke) 55%, var(--mm-bg));
+  stroke-width: 1;
+}
+
+.mm-svg .mm-outline {
+  stroke-width: 1.5;
+}
+
+.mm-svg .mm-attribute-type,
+.mm-svg .mm-attribute-comment {
+  fill: var(--mm-muted);
+}
+
+.mm-svg .mm-attribute-keys {
+  fill: var(--mm-text);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- sequence */
+
+.mm-svg .mm-box > rect {
+  fill: var(--mm-group);
+  stroke: var(--mm-group-stroke);
+  stroke-width: 1;
+}
+
+.mm-svg .mm-box > text {
+  fill: var(--mm-group-text);
+  font-weight: 600;
+}
+
+.mm-svg rect.mm-highlight {
+  fill: var(--mm-group-head);
+  stroke: var(--mm-group-stroke);
+  stroke-width: 1;
+}
+
+.mm-svg rect.mm-highlight[class*='mm-c-'] {
+  fill: color-mix(in srgb, var(--mm-fill) 85%, var(--mm-bg));
+  stroke: color-mix(in srgb, var(--mm-stroke) 60%, var(--mm-bg));
+}
+
+.mm-svg rect.mm-highlight.mm-dashed {
+  stroke: var(--mm-stroke);
+}
+
+.mm-svg .mm-actor-line {
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.mm-svg .mm-actor-man g {
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.mm-svg text.mm-actor {
+  font-weight: 600;
+}
+
+.mm-svg .mm-loopLine {
+  stroke: var(--mm-lifeline);
+  stroke-width: 1.25;
+  stroke-dasharray: none;
+  stroke-linecap: square;
+}
+
+.mm-svg .mm-loopSection .mm-loopLine {
+  stroke-dasharray: 5 4;
+}
+
+.mm-svg .mm-labelBox {
+  stroke: var(--mm-lifeline);
+}
+
+.mm-svg .mm-labelText {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mm-svg .mm-loopText,
+.mm-svg.mm-sequence .mm-sectionTitle {
+  font-size: 13px;
+}
+
+.mm-svg .mm-sequenceNumberCircle {
+  fill: var(--mm-accent);
+}
+
+.mm-svg .mm-sequenceNumber {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- timeline */
+
+.mm-svg .mm-lineWrapper line {
+  stroke: var(--mm-line);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+
+.mm-svg .mm-lineWrapper .mm-arrowhead {
+  fill: var(--mm-line);
+}
+
+.mm-svg .mm-phase .mm-node-bkg {
+  fill: color-mix(in srgb, var(--mm-stroke) 82%, #000000);
+  stroke: none;
+}
+
+.mm-svg .mm-phase text {
+  fill: #ffffff;
+}
+
+.dark .mm-svg .mm-phase .mm-node-bkg {
+  fill: color-mix(in srgb, var(--mm-stroke) 88%, var(--mm-bg));
+}
+
+.dark .mm-svg .mm-phase text {
+  fill: #141726;
+}
+
+.mm-svg .mm-event .mm-node-bkg {
+  fill: color-mix(in srgb, var(--mm-fill) 35%, var(--mm-bg));
+  stroke: color-mix(in srgb, var(--mm-stroke) 50%, var(--mm-bg));
+  stroke-width: 1.25;
+}
+
+.mm-svg .mm-event text {
+  fill: var(--mm-ink);
+}
+
+/* ---------------------------------------------------------------- gantt */
+
+.mm-svg .mm-task {
+  stroke-width: 1.5;
+}
+
+.mm-svg .mm-milestone {
+  fill: var(--mm-accent);
+  stroke: var(--mm-accent);
+}
+
+.mm-svg .mm-vert {
+  fill: none;
+  stroke: var(--mm-line);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+
+.mm-svg .mm-exclude-range {
+  opacity: 0.7;
+}
+
+.mm-svg .mm-taskText[class*='mm-activeText'] {
+  fill: #124f42;
+}
+.mm-svg .mm-taskText[class*='mm-doneText'] {
+  fill: #4a5163;
+}
+.mm-svg .mm-taskText[class*='mm-critText'] {
+  fill: #7a1f2b;
+}
+.dark .mm-svg .mm-taskText[class*='mm-activeText'] {
+  fill: #cdf3ea;
+}
+.dark .mm-svg .mm-taskText[class*='mm-doneText'] {
+  fill: #b4bad0;
+}
+.dark .mm-svg .mm-taskText[class*='mm-critText'] {
+  fill: #ffd9de;
+}
+
+.mm-svg.mm-gantt .mm-sectionTitle {
+  font-weight: 600;
+  fill: var(--mm-ink);
+}
+
+.mm-svg .mm-tick text {
+  fill: var(--mm-muted);
+}
+
+/* ---------------------------------------------------------------- block */
+
+.mm-svg.mm-block path.mm-edge-pattern-dotted {
+  stroke-dasharray: 5 4;
+}
+
+.mm-svg.mm-block path.mm-edge-thickness-thick {
+  stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- architecture */
+
+.mm-svg .mm-architecture-service.mm-dashed .mm-tile {
+  stroke-dasharray: 6 4;
+  stroke-width: 1.75;
+}
+
+/* Keep a drag on the full-screen canvas from picking up a logo. */
+.mm-svg .mm-logo {
+  pointer-events: none;
+}
+
+/* A bold first line names the service, and the lines below it step back. */
+.mm-svg .mm-service-label tspan[font-weight='bold'] ~ tspan:not([font-weight='bold']) {
+  fill: var(--mm-muted);
+}
+
+.mm-svg .mm-architecture-service.mm-dashed > .mm-node-bkg {
+  stroke-dasharray: 6 4;
+}
+
+.mm-svg .mm-node-icon-text {
+  font-weight: 600;
+}
+
+.mm-svg .mm-architecture-edges text {
+  fill: var(--mm-label-text);
+}
+
+/* ---------------------------------------------------------------- C4 */
+
+.mm-svg .mm-c4-type,
+.mm-svg .mm-c4-boundary-type {
+  opacity: 0.75;
+}
+
+.mm-svg .mm-c4-title {
+  font-weight: 600;
+}

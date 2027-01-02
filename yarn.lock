@@ -2882,6 +2882,380 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mermaid-js/core@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/core@npm:13.0.0"
+  checksum: 3d042d2f5384bf27eec79a453a5a75bc15efa87c8e084a5d0d1bcddd7cf91684222a17efc8086cd6d5db7f9a6248cf75d7edc113ec1d951f385ca470ec05b815
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-agentflow@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-agentflow@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 8913d68e1656fdc07782f6f76d20c6d255bd7e67577f92523b3ec6014015e670dfbb3b7a807b93360103b9594155e62285ff1995b11d19689c424946204b0769
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-architecture@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-architecture@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: fd519ba73da47ad7f8bc3d5e73a5436a74641e31b77d772b1f9b5abbb75a4e3164512e61849bebe67bbea21799c6f378c609feebddcd03fda4b20940a5442c07
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-block@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-block@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: cf6500d87e20c0de85a7571b2a5b54e1c0dd43907f3c9d6d44cbbcafca23a7373c27d40c6dc9b5c9669c966c799ee5d49393d1765db4bbe7d7fd7184b5eb3a84
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-c4@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-c4@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: f69ed39cfdac17a2bb99c61d47bda7aa0122901863295d5e5dad4d68f1da6ff9df332ddf4098869351bfe5d8fc7d4cc3c89a2bd7329364631345a620ffaa4bbf
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-class@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-class@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: e34d808ec9efc01c0b5baa4ee0319eaae367e749c0a6f70833d8a38985dbf846d0c5a30f385fb6b2ce0731dd7a51b4708245ac6c5d85a12ef49369ec3606f072
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-cynefin@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-cynefin@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 159b38aa3a670c1047203345519377b57d4e96e6c201d6b785f6a000e2b12ca43f77d58e180938d3f109cb3e4eb9680cb74aa61613d3f8e01eeb2aa968ef9290
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-er@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-er@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 71a57c9210428249bcd3613b3ae1083d64499a766bb19cd3dfefa340334ee596c72fd5856bf0e12a37e6995c1872b5b023e8f660a51f3a37455c4ce617bf3f53
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-eventmodeling@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-eventmodeling@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 716f33aeda245e992bdd1aff10100a56a1f6f3a3fbbdd06ac962c6169eb68bf8760e0129b2a74c648d5cb6fdb4a7021107a833433abee1cf60629a1b87053bd1
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-flowchart@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-flowchart@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 5929ee451cdcfd58b0233612f89cb7f2ed52890818f70076cc923b1b2784b8c8d8d4ddcc74cc4f9fe01ae5edeb72ac3ba89cbc0bfe2a41118bda93ab57e45872
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-gantt@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-gantt@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 90950d4db17ecf9bfa5d726eec0c78f53c9ad641c17b77d1d9c0fcf52a9c2277c1e5a098eeb139de181d9d69b88438d04caa2e8c25dc4f850b1b1a57ca1f126d
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-gitgraph@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-gitgraph@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: cd98b4deaf76b091174785a18252c042e6170442fdf35453934cc3f242d6c445a9f0207678565d227bd0740b30ff93c1a815624a92a75b66a396a528c2ceaf76
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-info@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-info@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 074581f9abe1f62489a559c3409704fef9e4a9e1633d261ce10711cfc797f65a6be6b9d5e88f38cdfd5c9d1760aeb676ddabda5c4cbebd8742edbfccd5f1ecb3
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-ishikawa@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-ishikawa@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: b99220669791186002e08f91f02ff09e6e12c84916fbd2930c26a20fdde7011443d853a61184617558244a0a8540e67cd675974ce813e936f7674f06c5a9f705
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-journey@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-journey@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: eba3b1e51a705dee7787ccc30dc6136242e3cf01ba6a95f99ebe02e8232b8420f766b7ebe8c30802e20cf59a6435fb6dec21d89232c19c0f1604221a87bf864e
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-json@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-json@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 6eb202ddd24f3a5f709a5d74f82b996e13a8d71f736ed871cdcba3b152db58e55af5f5651d0fd6c95770f491763ba9f6462e587b24285744d368d1f59246fecf
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-kanban@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-kanban@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 1e8409f4ae6124cb996ce3d402d7fb8dc39d31abc979aa100fcda595e7abe008ca150697de9472a1a5321b5e29bb576db1ea288067b9cf09fc9de086a1c701a0
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-mindmap@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-mindmap@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 49f1aafca6a9797bbf88a4718a71bc9cd44d4c4635257b555661116a0ec4c270a0c76f98bc5f37479a1f5d0f81dd786d3a56c91a9fecf8a62674e9dad62d01d9
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-packet@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-packet@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 0935150ee12ffccf41b48a4839ac18c604a5e1a5bffffd2db67ab989ff24b6fa7b6ed4a1adae86bc203392a1ce2b9142e4a32ead684c8ee783acd2fcaa4aa08c
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-pie@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-pie@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 7fe9c63c79942d2a6f0236e9b745d4344e33976b4304ad170dfa094aab92d27901862eed36c027ea8121086e30f395dcc3430b4b776f6ba1c676d06d70a9e736
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-quadrant@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-quadrant@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 90a21cab2c637d948d5b5a65db5312bc1da236f8feb662e1dd3bd63c7232c33dfa048e16e19f4c07f3375b30e71590c3414aa0b4ccf55330a961cb77c0e906ca
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-radar@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-radar@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 2bb89f8bb3dc00640740641ee65386e32f5955941578da0098b4c58dce80acb83abcb2a1e02066f04236b7e340b7d2bd05aeb8097dbd6347e57044af07dee116
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-railroad@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-railroad@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: d161ad3f462181562588e376c15e94b30c53a542093e19851f3cfb8c82f471247aaca7f844f7915e59f37833f6f4fd5fc4c16abf80835b38acd245640dda5f05
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-requirement@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-requirement@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: ac71a37a00407316dcd29f75dda2d33eaa79fa8cdc84917030eae3a1a19e4a66ed976caf7a60f9ceb79922852e2ffa11da7c627ae877714a30873cad8604ccda
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-sankey@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-sankey@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: cb8e834dbf912bea29bd541da683113ffaa2510050326089aaa3ad8a39520cd96971e2a8615a4822d8c20de211df662fa4f913c80cd98c25dde8a58d4e5c0463
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-sequence@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-sequence@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: da39fa163e3d101df4f0ea5810aeec8b1b1a9618a99ed3f178969cd98e5232a9153a30624ebe5fa223479a62062fdc4c6d558a5d1b835903a6322be21af73d86
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-state@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-state@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 3e09d32b5d5ce6177170b204fe7972291d82a4948d796e2fc95890378d03431de399133481ed67f1776d740d18bfa8c7da4c74b832145992628be707ebaea0bf
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-timeline@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-timeline@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: d38a5758addf5fe25444f8ac17b3600450082d62df43d63f1ebdbdc693fc98a5e2272f98a2c5a5b6a0627a5970e41edac9c67a33f711877b434cfd1fcf8a07a2
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-treemap@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-treemap@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 42a4f772fa5442e43b8bf757c51fed432ab8d715b0df7754f892dd15f979b2108862654aec889023d7e5746b56c63a9244261093b28919292b641bedbc7d1ea0
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-treeview@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-treeview@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 5b4ceb2cf440a361aef154805aeb4545a9c7dd9d9ee97368f17cbaab407db2636e724a3eb5161af0f43e9148600296f399fda831cf791f1683a6ee2bc8517c42
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-usecase@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-usecase@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 2cef884cee66a9d3491457efdcca5a458e199e29c90bd9f7f0f849c149e69dc845969061cc1a912a25a98db317ffc8101746d5d0d01ae63ab5a695dbf402486a
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-venn@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-venn@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: b609fa6db84a022404032d711b425103e1783170436ea7da703243d613a6b49b79359adef91f0190ea5219e5e64e80068dab82db585f07eb2bebb31f792583b5
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-wardley@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-wardley@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 264069603b612ab794b5f4f72ae9c09e6c00e284c6e120d53c4938e17e6f584f780b373187bbf1000287899a7736802206079ce135efeef9235219635f622242
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-xychart@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-xychart@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 3a971e4cd7d52d5f3c3415c5b3116d46e4c66fc24899329e2720d32d57aedbfc62e0e86b554a6c83f713c5b623c2659a6ead6ef2f8617c399299c0c9e831395d
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/diagram-zenuml@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/diagram-zenuml@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  checksum: 39e5cefdb501836fbfec31e3f4b9efe4aff8c163fa9c245c2db9b4dd4387dbda18684c9f7f0530dfdfbeaf92b34d0fd02bfdb345073411b30db6128588b15611
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/layout-grid@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/layout-grid@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+  checksum: e5b7806f838b9c415352830be47e95646ff46b3eff9c993f1694b834f66e0683e296442e1f949e57d9b850b455bef2e6e305111206e2d25abaa9a7b3aed70355
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/mermaid-base@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/mermaid-base@npm:13.0.0"
+  dependencies:
+    "@mermaid-js/core": 13.0.0
+  checksum: 3acf079f3550cab197aa84aa38060e0b5950a0796123233f5335a2ce1f623db2394a61bbe363ee049cd20fdf8645ebf56005f2e1c00126d6d31b30ada6b12a67
+  languageName: node
+  linkType: hard
+
+"@mermaid-js/shared@npm:13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/shared@npm:13.0.0"
+  peerDependencies:
+    "@mermaid-js/core": 13.0.0
+  checksum: 80923d83db045dee0117d74427906b21bce6557c095a3d402c47020eca7b51a7e5ed28ef7820ab9ea7982c524e1a629b292273c17e016a22b0706b773e0d3dbd
+  languageName: node
+  linkType: hard
+
 "@napi-rs/wasm-runtime@npm:^1.2.2":
   version: 1.3.1
   resolution: "@napi-rs/wasm-runtime@npm:1.3.1"
@@ -7113,6 +7487,8 @@ __metadata:
   dependencies:
     "@eslint/js": ^10.0.1
     "@headlessui/react": 2.2.10
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/layout-grid": 13.0.0
     "@next/bundle-analyzer": ^16.5.3
     "@next/eslint-plugin-next": ^16.5.3
     "@svgr/webpack": ^8.1.0
@@ -7139,6 +7515,7 @@ __metadata:
     husky: ^9.1.7
     lint-staged: ^17.7.1
     lodash: ^4.18.1
+    mermaid: 13.0.0
     next: ^16.5.3
     next-contentlayer2: 0.5.8
     next-themes: ^0.4.6
@@ -8370,6 +8747,53 @@ __metadata:
   version: 1.4.1
   resolution: "merge2@npm:1.4.1"
   checksum: 7268db63ed5169466540b6fb947aec313200bcf6d40c5ab722c22e242f651994619bcd85601602972d3c85bd2cc45a358a4c61937e9f11a061919a1da569b0c2
+  languageName: node
+  linkType: hard
+
+"mermaid@npm:13.0.0":
+  version: 13.0.0
+  resolution: "mermaid@npm:13.0.0"
+  dependencies:
+    "@mermaid-js/core": 13.0.0
+    "@mermaid-js/diagram-agentflow": 13.0.0
+    "@mermaid-js/diagram-architecture": 13.0.0
+    "@mermaid-js/diagram-block": 13.0.0
+    "@mermaid-js/diagram-c4": 13.0.0
+    "@mermaid-js/diagram-class": 13.0.0
+    "@mermaid-js/diagram-cynefin": 13.0.0
+    "@mermaid-js/diagram-er": 13.0.0
+    "@mermaid-js/diagram-eventmodeling": 13.0.0
+    "@mermaid-js/diagram-flowchart": 13.0.0
+    "@mermaid-js/diagram-gantt": 13.0.0
+    "@mermaid-js/diagram-gitgraph": 13.0.0
+    "@mermaid-js/diagram-info": 13.0.0
+    "@mermaid-js/diagram-ishikawa": 13.0.0
+    "@mermaid-js/diagram-journey": 13.0.0
+    "@mermaid-js/diagram-json": 13.0.0
+    "@mermaid-js/diagram-kanban": 13.0.0
+    "@mermaid-js/diagram-mindmap": 13.0.0
+    "@mermaid-js/diagram-packet": 13.0.0
+    "@mermaid-js/diagram-pie": 13.0.0
+    "@mermaid-js/diagram-quadrant": 13.0.0
+    "@mermaid-js/diagram-radar": 13.0.0
+    "@mermaid-js/diagram-railroad": 13.0.0
+    "@mermaid-js/diagram-requirement": 13.0.0
+    "@mermaid-js/diagram-sankey": 13.0.0
+    "@mermaid-js/diagram-sequence": 13.0.0
+    "@mermaid-js/diagram-state": 13.0.0
+    "@mermaid-js/diagram-timeline": 13.0.0
+    "@mermaid-js/diagram-treemap": 13.0.0
+    "@mermaid-js/diagram-treeview": 13.0.0
+    "@mermaid-js/diagram-usecase": 13.0.0
+    "@mermaid-js/diagram-venn": 13.0.0
+    "@mermaid-js/diagram-wardley": 13.0.0
+    "@mermaid-js/diagram-xychart": 13.0.0
+    "@mermaid-js/diagram-zenuml": 13.0.0
+    "@mermaid-js/mermaid-base": 13.0.0
+    "@mermaid-js/shared": 13.0.0
+  bin:
+    mermaid: ./dist/cli.js
+  checksum: e50671e47b6f9a85ffc4e59bfaf2e319a7455abfbeb5278cec592837be0d2d41159dc0859514f40ecd66b7609b44839e48d1751c50edac751e79e9239c9ece48
   languageName: node
   linkType: hard
 

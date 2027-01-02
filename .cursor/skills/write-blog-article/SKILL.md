@@ -50,6 +50,8 @@ Write the article to `data/blog/<slug>.mdx` using the template in the format gui
 
 Keep placeholders, notes to the user, and image suggestions out of the file. Put them in the review message.
 
+Add Mermaid diagrams on your own initiative, wherever they help the reader. See [Diagrams](#diagrams).
+
 You may fill in the explanation, steps, and limitations around the user's points. Keep track of any recommendation you added that goes beyond their notes.
 
 ### 5. Validate
@@ -66,6 +68,7 @@ yarn contentlayer2 build
 ```
 
 - `yarn contentlayer2 build` catches frontmatter and MDX errors and refreshes `app/tag-data.json`. Fix any error and run it again until it reports `Generated N documents`.
+- If the article has Mermaid diagrams, run `yarn check:diagrams data/blog/<slug>.mdx` first.
 - The warnings about `punycode` and `compilerOptions.baseUrl` are harmless.
 - Run `yarn contentlayer2 build` outside the sandbox from the start. Inside the sandbox it hangs after the `baseUrl` warning.
 - Contentlayer does not catch unknown components or `{expressions}` that are valid JavaScript. Both break the page when it renders, so check for them by hand.
@@ -79,6 +82,7 @@ yarn contentlayer2 build
 - Every `/blog/<slug>` link, image path, and attachment path points to an existing file.
 - Every numbered citation has a matching entry in the References list, and every entry is cited.
 - The length fits the user's request or the range in the style guide.
+- Every business process that involves several roles has a swimlane diagram, and the diagrams match the text.
 
 ### 6. Ask for review
 
@@ -87,10 +91,22 @@ Reply briefly with:
 - The file path and the preview URL `http://localhost:3000/blog/<slug>`, which needs `yarn dev` running.
 - The keywords used, if you chose them.
 - Claims you could not confirm, recommendations you added, and any overlap with existing posts.
+- The diagrams you added and any assumptions you made in them, such as which role owns a step.
 - Places where a real example or a screenshot would help.
 - A request for feedback or approval.
 
 The user previews drafts with `yarn dev`. That server does not rebuild content on its own, so always run `yarn contentlayer2 build` after changing an article. The running preview then picks up the change. If the user edits the file by hand, they need to run the same command.
+
+## Diagrams
+
+Use Mermaid diagrams as much as the content supports. Don't wait for the user to ask for them. Look for suitable places in every new article and draw them with the [create-mermaid-diagram](../create-mermaid-diagram/SKILL.md) skill, which sets the diagram type, style, and conventions.
+
+- **Business processes come first.** Whenever an article explains a business process that involves two or more roles or departments, draw it as a swimlane diagram. Give each role its own lane and put automated steps in the lane of the role that owns them. If the notes don't say who owns a step, choose the most plausible role and mention that assumption in the review message.
+- Draw solution architectures and integrations as icon-based architecture diagrams. When an article compares several, give them one shared layout.
+- Also look for decisions, status lifecycles, data models, and project plans that a diagram would make clearer.
+- Prefer Mermaid for any new diagram. Keep screenshots and images the user provides as images.
+- Each diagram should explain something the reader would otherwise have to piece together. Skip diagrams that only repeat a short list, and keep comparisons in tables.
+- Keep the explanation in the text, so the article still makes sense without the diagram.
 
 ## Microsoft Learn MCP server
 
@@ -136,7 +152,7 @@ A link to a part that is still a draft is broken in production. When the user ap
 
 1. Reread the file from disk. The user may have edited it by hand.
 2. Change only what the feedback asks for. Keep the rest of the text, the user's own edits, the voice, and the SEO focus.
-3. Keep the title and summary unless the feedback affects them.
+3. Keep the title and summary unless the feedback affects them. Update any diagram the change affects.
 4. Run the validation checks and report what changed.
 
 For a published post (`draft: false`):

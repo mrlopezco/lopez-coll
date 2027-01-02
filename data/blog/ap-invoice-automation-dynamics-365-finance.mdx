@@ -1,0 +1,580 @@
+---
+title: 'AP Invoice Automation in Dynamics 365 Finance: Three Architectures'
+date: '2026-12-30'
+lastmod: '2026-12-30'
+tags: ['D365 Finance', 'Azure', 'AI']
+draft: true
+layout: PostLayout
+summary: >
+  I compare Invoice Capture, Azure Document Intelligence, and PaddleOCR with an LLM for the same AP invoice process, and explain how I would choose between them.
+---
+
+<TOCInline toc={props.toc} exclude="Table of content" collapse={true} asDisclosure toHeading={3} />
+
+As an architect working with Dynamics 365, I have a lot of good tools within reach. Dynamics 365, Power Platform, Azure Integration Services, and Azure AI cover a wide range of business requirements. Because they are built to work together, they can simplify implementation, security, maintenance, and operations.
+
+That convenience makes it tempting to stop looking once I find a Microsoft product that fits. But having a Microsoft product available doesn't automatically make it the right choice for every organization.
+
+Before I recommend one, I want to know what it will cost, what the organization has already invested in, which skills its team has, and who will support the solution after go-live. I also consider how much flexibility the business will need later on.
+
+Depending on those answers, the best fit might be a native Microsoft product, a custom solution built on Azure, or an open-source tool. I'm not trying to move away from Microsoft. I just think it's part of an architect's job to stay curious and look at the alternatives before making a recommendation.
+
+To show how I approach that decision, I'll use AP invoice automation in Dynamics 365 Finance as an example.
+
+## The Example: AP Invoice Automation
+
+Automating accounts payable (AP) invoices is a common requirement in Dynamics 365 Finance implementations. Suppliers send invoices in many layouts, often as PDF attachments. Each one has to be read, validated, matched to a purchase order, approved, and posted.
+
+Microsoft Invoice Capture already automates parts of this process. An organization might still run into questions about recognition accuracy on its own invoices, licensing costs, or a specific business requirement. That is a good reason to look around. Managed document AI, large language models (LLMs), and open-source optical character recognition (OCR) each approach invoice recognition differently.
+
+The question I want to answer is this: can we implement the same AP invoice automation process with different technology architectures, and what should influence the choice between them? In every case, I want to keep the standard AP capabilities of Dynamics 365 Finance and Operations (F&O).
+
+I'll compare three alternatives:
+
+1. **Option A:** Microsoft Invoice Capture with additional AI validation.
+2. **Option B:** Azure Document Intelligence with additional AI validation.
+3. **Option C:** PaddleOCR and an LLM with additional AI validation.
+
+This is an architectural comparison. I make no claim that one recognition technology is more accurate than another, and the custom parts of each design are proposals that still need to be proven.
+
+## One Business Process for All Three Options
+
+Before choosing technology, I fix the business process. The requirements stay the same throughout this article. Only the implementation changes.
+
+### The Scenario
+
+Imagine an organization that receives supplier invoices by email, mostly as PDFs. I'll focus on purchase-order-based (PO) invoices and assume the following:
+
+- Invoice information is extracted automatically.
+- AI validation is mandatory for every invoice.
+- Exceptions go to a person.
+- Users work inside F&O wherever practical.
+- PO matching, workflow approval, and posting remain standard F&O responsibilities.
+
+Non-PO invoices are outside this example, although these technologies may support them too.
+
+### The Eight Steps
+
+1. **Receive the invoice:** The supplier sends the invoice, and the organization keeps the original for processing and audit.
+2. **Recognize invoice information:** The system extracts header fields, lines, quantities, prices, taxes, and PO references, and turns them into structured data.
+3. **Perform mandatory AI validation:** An AI component checks every invoice for missing or doubtful fields, conflicts with the original document, and ambiguous information that needs a closer look.
+4. **Perform business validation:** Deterministic rules identify the vendor and legal entity, check the PO reference, look for possible duplicates, and verify totals.
+5. **Review exceptions:** An AP clerk compares the extracted data with the original document and corrects what is missing or wrong. The invoice then continues.
+6. **Create the vendor invoice:** The validated data becomes a pending vendor invoice in F&O, with the original PDF attached.
+7. **Match the invoice:** F&O matches the invoice against the PO and, where required, against product receipts. Discrepancies follow the configured tolerances and rules.
+8. **Approve and post:** The invoice goes through the configured workflow, reaches an authorized approver when needed, and is posted through standard processing.
+
+AI validation in step 3 only checks whether the extracted data matches the document. It doesn't replace the business rules or the financial controls in F&O.
+
+The last two steps can run largely unattended. Standard vendor invoice automation can match product receipts to lines under a three-way matching policy and submit imported invoices to workflow [1]. An automated posting task in the workflow completes the path.
+
+### The Logical Process Flow
+
+```mermaid caption="The technology-independent AP invoice process"
+swimlane TB
+  accTitle: AP invoice process by role
+  accDescr: The supplier sends an invoice. On the AP clerk's side, the system receives it, recognizes its data, and runs AI and business validation. Exceptions go to review and are validated again. The vendor invoice is then created and matched, an approver or the workflow approves it, and it is posted.
+
+  subgraph supplier["Supplier"]
+    start((" "))
+    send("Send invoice"):::manual
+  end
+
+  subgraph clerk["AP clerk"]
+    receive("1. Receive<br/>invoice"):::automated
+    recognize("2. Recognize<br/>invoice data"):::automated
+    ai("3. Run AI<br/>validation"):::automated
+    rules("4. Run business<br/>validation"):::automated
+    ready{"Ready for<br/>processing?"}
+    review("5. Review<br/>exceptions"):::manual
+    create("6. Create<br/>vendor invoice"):::automated
+    match("7. Match<br/>invoice"):::automated
+    resolve("7. Resolve matching<br/>discrepancies"):::manual
+    post("8. Post<br/>invoice"):::automated
+    done(((" ")))
+  end
+
+  subgraph approver["Approver"]
+    approve("8. Approve<br/>invoice"):::mixed
+  end
+
+  start --> send --> receive --> recognize --> ai --> rules --> ready
+  ready -->|Yes| create --> match
+  ready -->|No| review -->|Revalidate| rules
+  match <--> resolve
+  match --> approve --> post --> done
+```
+
+This diagram shows the logical sequence. The actual timing varies. Some invoices need review before they can exist in F&O. Others are created successfully and only need attention when matching finds a discrepancy.
+
+## Three Ways to Implement the Process
+
+Each option below follows the same structure. The architecture diagrams share one layout, so a component that moves, changes, or appears stands out. Product logos identify Microsoft services. The numbers refer to the eight process steps, and the color of each tile shows who provides the component. Dashed purple elements mark custom components that the project team would build.
+
+### Option A: Microsoft Invoice Capture
+
+#### Solution Overview
+
+Invoice Capture is Microsoft's own solution for creating vendor invoices from invoice images [2]. It runs as a Power Platform solution connected to F&O. Out of the box, it handles recognition, classification, validation, correction, and transfer. My proposed design adds an independent AI validation component.
+
+#### Technologies Involved
+
+- Microsoft Invoice Capture on Power Platform, with Dataverse for storage
+- AI Builder for recognition
+- Power Automate for intake
+- Dynamics 365 Finance
+- Azure OpenAI or another AI service for the custom validation, plus Azure integration components where required
+
+#### How the Process Runs
+
+1. **Receive:** A channel, such as a Power Automate flow on a shared mailbox, picks up the attachment. The file lands on the Received files page, where a duplicate file check runs.
+2. **Recognize:** The AI Builder invoice processing model extracts the data and maps it to invoice fields.
+3. **Validate the business data:** Standard logic derives the legal entity, vendor, items, and currency. It then checks mandatory fields, confidence thresholds, and whether referenced records exist. Totals can be checked as well.
+4. **Run AI validation (custom):** An independent service compares the extracted values with the source document and returns its findings. Transfer waits until that validation has succeeded.
+5. **Review exceptions:** Clerks correct errors in the Invoice Capture side-by-side viewer.
+6. **Transfer:** Standard integration creates the pending vendor invoice. Touchless invoices are queued for a background process in F&O, and the attachment can travel with the invoice.
+7. **Match, approve, and post:** Standard F&O processing takes over.
+
+Here the standard business checks happen before the custom AI step, because Invoice Capture runs them right after recognition. Both still complete before transfer.
+
+#### User Interaction and Exceptions
+
+This is where Option A differs most from the others. Recognition errors are fixed before transfer in a review interface hosted in Power Platform. It is a capable interface: it highlights the source of a field on the document, offers lookups from F&O, and can learn from corrections.
+
+After transfer, clerks continue in F&O. A tile on the F&O home page opens Invoice Capture, but users still move between two applications. If the requirement is that _all_ review happens inside F&O, this design falls short.
+
+#### Architecture
+
+```mermaid caption="Option A: Invoice Capture with a proposed AI validation extension. The gate's integration point still needs investigation."
+---
+config:
+  layout: grid
+  groupTitlePosition: top-right
+  grid:
+    placements:
+      mail: { row: 1, column: 1 }
+      intake: { row: 2, column: 1 }
+      store: { row: 3, column: 1 }
+      recognize: { row: 2, column: 2 }
+      rules: { row: 2, column: 3 }
+      review: { row: 2, column: 4 }
+      gate: { row: 3, column: 3 }
+      ai: { row: 4, column: 3 }
+      api: { row: 4, column: 2 }
+      pending: { row: 5, column: 2 }
+      match: { row: 5, column: 3 }
+      post: { row: 5, column: 4 }
+---
+architecture
+  accTitle: Option A architecture
+  accDescr: Power Automate receives the supplier email into Invoice Capture, which stores the file in Dataverse. AI Builder recognizes the invoice, standard logic runs business validation, and clerks review exceptions in the side-by-side viewer. A custom AI validation service outside Invoice Capture checks the data, and a custom gate holds transfer until validation succeeds. Native integration then creates the pending invoice in Dynamics 365 Finance for matching, approval, and posting.
+
+  %% legend standard: Standard Microsoft service
+  %% legend erp: Standard F&O
+  %% legend custom: Custom component
+  %% legend human: Human review
+
+  %% class intake,store,recognize,rules standard
+  %% class erp,api,pending,match,post erp
+  %% class gate,ai custom
+  %% class review human
+
+  service mail(mail)["<b>Supplier email</b><br/>PDF invoice"]
+  service ai(foundry)["<b>e.g. Azure OpenAI</b><br/>3. AI validation"]
+  service api(api)["<b>Native integration</b><br/>F&O interface"]
+
+  group platform(power-platform)["Invoice Capture on Power Platform"]
+    service intake(power-automate)["<b>Power Automate</b><br/>1. Receive invoice"] in platform
+    service store(dataverse)["<b>Dataverse</b><br/>Original PDFs"] in platform
+    service recognize(ai-builder)["<b>AI Builder</b><br/>2. Recognize invoice"] in platform
+    service rules(checklist)["<b>Standard logic</b><br/>4. Business validation"] in platform
+    service review(user)["<b>AP clerk</b><br/>5. Review exceptions"] in platform
+    service gate(gate)["<b>AI validation gate</b><br/>Holds transfer"] in platform
+
+  group erp(d365-finance)["Dynamics 365 Finance"]
+    service pending(invoice)["<b>Pending invoice</b><br/>6. Create invoice"] in erp
+    service match(match)["<b>PO matching</b><br/>7. Match invoice"] in erp
+    service post(approve)["<b>Workflow</b><br/>8. Approve and post"] in erp
+
+  mail:B --> T:intake
+  intake:B --> T:store
+  intake:R --> L:recognize
+  recognize:R --> L:rules
+  rules:R <--> L:review
+  rules:B --> T:gate
+  gate:B <--> T:ai
+  gate:L --> T:api
+  api:B --> T:pending
+  pending:R --> L:match
+  match:R --> L:post
+```
+
+#### Advantages and Disadvantages
+
+Advantages:
+
+- Intake, recognition, derivation, and review are available out of the box.
+- The integration with F&O is standard and supported by Microsoft.
+- Microsoft runs the infrastructure, so there is little for the team to maintain.
+- A monthly allowance of transactions is included for Dynamics 365 Finance customers.
+
+Disadvantages:
+
+- Clerks review invoices in a separate Power Platform interface before continuing in F&O.
+- Higher volumes require additional licensing.
+- There is limited control over how invoices are processed internally.
+- Microsoft documents no way to hold transfer based on an external AI result, so that part needs investigation and custom development.
+
+### Option B: Azure Document Intelligence
+
+#### Solution Overview
+
+Azure Document Intelligence in Foundry (also called Azure AI Document Intelligence) is a managed recognition service. Its prebuilt invoice model reads PDFs and images and returns structured JSON [3]. The project team builds the orchestration, validation, and import around it, while F&O keeps handling standard AP processing. Human review moves into F&O.
+
+#### Technologies Involved
+
+- Azure Logic Apps and Azure Functions for orchestration and custom logic
+- Azure Blob Storage for original documents
+- Azure Document Intelligence for recognition
+- Azure OpenAI for validation
+- Azure Service Bus, if processing should be asynchronous
+- F&O data entities and standard document management
+
+If these services are new to you, my [Azure guide for functional architects](/blog/a-functional-architect-s-guide-to-azure-for-dynamics-365-fo) explains how they fit together.
+
+#### How the Process Runs
+
+1. **Receive:** Logic Apps picks up the attachment from the AP mailbox and stores the PDF in Blob Storage. The integration assigns a unique processing ID.
+2. **Recognize:** The prebuilt invoice model returns header fields such as vendor, invoice number, PO reference, and totals, plus lines with product code, quantity, unit price, and tax.
+3. **Run AI validation:** A vision-capable Azure OpenAI model receives the extracted data and the original PDF. Its findings are recorded.
+4. **Validate the business data:** Azure Functions looks up F&O data to confirm the vendor, legal entity, and PO, checks for duplicates, and verifies the arithmetic. It also has to link each invoice line to a PO line, because the line entity requires that link.
+5. **Create and review:** Complete invoices are imported with the PDF attached. Clerks handle exceptions in F&O. Invoices missing mandatory data wait in a staging area.
+6. **Match, approve, and post:** Standard F&O processing takes over.
+
+#### User Interaction and Exceptions
+
+AP clerks mostly stay in F&O. The standard Pending vendor invoices page has a side-by-side attachment viewer, and the Vendor invoice center workspace lists invoices that dropped out of automation.
+
+Two details need design work. First, imported invoices enter automated processing by default and can't be edited while they are in it. An invoice with an open AI finding therefore needs a deliberate way to be held and to show that finding to the clerk. Second, an invoice without a required value, such as the invoice number, can't be created at all.
+
+F&O does offer a page for vendor invoices that failed to import through data management. Microsoft notes that the attachment isn't displayed there when the invoice has problems. For a proper pre-import review with the PDF alongside, I expect a lightweight custom intake workspace.
+
+#### Architecture
+
+```mermaid caption="Option B: Azure Document Intelligence with custom integration. The staging workspace may need custom X++ development."
+---
+config:
+  layout: grid
+  groupTitlePosition: top-right
+  grid:
+    placements:
+      mail: { row: 1, column: 1 }
+      intake: { row: 2, column: 1 }
+      store: { row: 3, column: 1 }
+      recognize: { row: 2, column: 2 }
+      ai: { row: 2, column: 4 }
+      rules: { row: 3, column: 2 }
+      api: { row: 4, column: 2 }
+      staging: { row: 5, column: 1 }
+      pending: { row: 5, column: 2 }
+      match: { row: 5, column: 3 }
+      post: { row: 5, column: 4 }
+      review: { row: 6, column: 2 }
+---
+architecture
+  accTitle: Option B architecture
+  accDescr: Azure Logic Apps receives the supplier email and stores the PDF in Blob Storage. Document Intelligence recognizes the invoice, Azure OpenAI validates it, and Azure Functions runs business validation and imports it through F&O data entities. In Dynamics 365 Finance, incomplete invoices wait in a custom staging workspace, clerks review exceptions, and standard processing matches, approves, and posts the invoice.
+
+  %% legend standard: Standard Microsoft service
+  %% legend erp: Standard F&O
+  %% legend custom: Custom component
+  %% legend human: Human review
+
+  %% class store,recognize standard
+  %% class erp,api,pending,match,post erp
+  %% class intake,ai,rules,staging custom
+  %% class review human
+
+  service mail(mail)["<b>Supplier email</b><br/>PDF invoice"]
+  service api(api)["<b>Data entities</b><br/>F&O interface"]
+
+  group platform(azure)["Microsoft Azure"]
+    service intake(logic-apps)["<b>Logic Apps</b><br/>1. Receive invoice"] in platform
+    service store(blob-storage)["<b>Blob Storage</b><br/>Original PDFs"] in platform
+    service recognize(document-intelligence)["<b>Document Intelligence</b><br/>2. Recognize invoice"] in platform
+    service ai(foundry)["<b>Azure OpenAI</b><br/>3. AI validation"] in platform
+    service rules(azure-functions)["<b>Azure Functions</b><br/>4. Business validation"] in platform
+
+  group erp(d365-finance)["Dynamics 365 Finance"]
+    service staging(inbox)["<b>Staging workspace</b><br/>Incomplete invoices"] in erp
+    service pending(invoice)["<b>Pending invoice</b><br/>6. Create invoice"] in erp
+    service match(match)["<b>PO matching</b><br/>7. Match invoice"] in erp
+    service post(approve)["<b>Workflow</b><br/>8. Approve and post"] in erp
+    service review(user)["<b>AP clerk</b><br/>5. Review exceptions"] in erp
+
+  mail:B --> T:intake
+  intake:B --> T:store
+  intake:R --> L:recognize
+  recognize:R --> L:ai
+  ai:B --> R:rules
+  rules:B <--> T:api
+  api:B --> T:pending
+  pending:R --> L:match
+  match:R --> L:post
+  api:L --> T:staging
+  staging:R --> L:pending
+  pending:B <--> T:review
+```
+
+#### Advantages and Disadvantages
+
+Advantages:
+
+- The prebuilt invoice model is ready to use, and Microsoft maintains it.
+- You pay per processed page, which makes recognition costs easy to estimate.
+- The team controls the flow and can build the mandatory AI validation directly into it.
+- Clerks can handle most exceptions inside F&O.
+- Standard data entities are available to import invoices and attachments [4].
+
+Disadvantages:
+
+- Vendor derivation, PO line linking, and the import have to be developed and maintained.
+- Reviewing incomplete invoices before import may require custom X++ development.
+- The prebuilt model covers a fixed set of fields and languages.
+- Recognition still depends on an Azure service.
+
+### Option C: PaddleOCR and an LLM
+
+#### Solution Overview
+
+PaddleOCR is an open-source toolkit for OCR and document parsing, released under the Apache 2.0 license [5]. It extracts text, tables, and layout. An LLM then interprets that output as invoice data, and a separate validation stage checks the result. Azure still handles integration, and F&O still handles financial processing.
+
+#### Technologies Involved
+
+- Azure Logic Apps, Blob Storage, Service Bus, and Functions
+- PaddleOCR, hosted on Azure Container Apps, Azure Functions, or a similar service
+- Azure OpenAI or a self-hosted open-weight LLM, such as gpt-oss or Qwen3
+- F&O data entities and standard document management
+
+#### How the Process Runs
+
+1. **Receive:** Logic Apps stores the PDF in Blob Storage, as in Option B.
+2. **Extract document content:** PaddleOCR turns the pages into text, tables, and layout information, available as Markdown or JSON.
+3. **Interpret:** An LLM identifies header fields and lines and writes them into a standard invoice JSON structure.
+4. **Run independent AI validation:** A separate pass checks the result against document evidence and records its findings.
+5. **Validate the business data:** The same F&O lookups and rules as in Option B run, and their results are combined with the AI findings.
+6. **Create and review:** Valid invoices are imported with their PDFs. Exceptions and incomplete invoices follow the same path as in Option B.
+7. **Match, approve, and post:** Standard F&O processing takes over.
+
+Independence matters most in this option. Asking the same model whether its own answer looks right adds little. I would use a different model for validation and give it evidence the first pass didn't rely on, ideally the page images themselves. A text-only model can't do that, so the validator needs vision support.
+
+#### User Interaction and Exceptions
+
+For AP clerks, nothing changes compared with Option B. They work in F&O and never touch PaddleOCR or the LLM.
+
+#### Architecture
+
+```mermaid caption="Option C: PaddleOCR and an LLM inside an Azure integration architecture. The LLM can be Azure OpenAI or a self-hosted model."
+---
+config:
+  layout: grid
+  groupTitlePosition: top-right
+  grid:
+    placements:
+      mail: { row: 1, column: 1 }
+      intake: { row: 2, column: 1 }
+      store: { row: 3, column: 1 }
+      recognize: { row: 2, column: 2 }
+      interpret: { row: 2, column: 3 }
+      ai: { row: 2, column: 4 }
+      rules: { row: 3, column: 2 }
+      api: { row: 4, column: 2 }
+      staging: { row: 5, column: 1 }
+      pending: { row: 5, column: 2 }
+      match: { row: 5, column: 3 }
+      post: { row: 5, column: 4 }
+      review: { row: 6, column: 2 }
+---
+architecture
+  accTitle: Option C architecture
+  accDescr: Azure Logic Apps receives the supplier email and stores the PDF in Blob Storage. PaddleOCR extracts text and tables, and a managed or self-hosted LLM interprets them as invoice data. An independent vision model validates the result, and Azure Functions runs business validation and imports it through F&O data entities. Dynamics 365 Finance handles staging, review, matching, approval, and posting as in Option B.
+
+  %% legend standard: Standard Microsoft service
+  %% legend erp: Standard F&O
+  %% legend custom: Custom component
+  %% legend opensource: Open-source component
+  %% legend human: Human review
+
+  %% class store standard
+  %% class erp,api,pending,match,post erp
+  %% class intake,interpret,ai,rules,staging custom
+  %% class recognize opensource
+  %% class review human
+
+  service mail(mail)["<b>Supplier email</b><br/>PDF invoice"]
+  service api(api)["<b>Data entities</b><br/>F&O interface"]
+
+  group platform(azure)["Microsoft Azure"]
+    service intake(logic-apps)["<b>Logic Apps</b><br/>1. Receive invoice"] in platform
+    service store(blob-storage)["<b>Blob Storage</b><br/>Original PDFs"] in platform
+    service recognize(scan)["<b>PaddleOCR</b><br/>2. Extract content"] in platform
+    service interpret(model)["<b>Configurable LLM</b><br/>2. Interpret invoice"] in platform
+    service ai(ai)["<b>Separate vision model</b><br/>3. AI validation"] in platform
+    service rules(azure-functions)["<b>Azure Functions</b><br/>4. Business validation"] in platform
+
+  group erp(d365-finance)["Dynamics 365 Finance"]
+    service staging(inbox)["<b>Staging workspace</b><br/>Incomplete invoices"] in erp
+    service pending(invoice)["<b>Pending invoice</b><br/>6. Create invoice"] in erp
+    service match(match)["<b>PO matching</b><br/>7. Match invoice"] in erp
+    service post(approve)["<b>Workflow</b><br/>8. Approve and post"] in erp
+    service review(user)["<b>AP clerk</b><br/>5. Review exceptions"] in erp
+
+  mail:B --> T:intake
+  intake:B --> T:store
+  intake:R --> L:recognize
+  recognize:R --> L:interpret
+  interpret:R --> L:ai
+  ai:B --> R:rules
+  rules:B <--> T:api
+  api:B --> T:pending
+  pending:R --> L:match
+  match:R --> L:post
+  api:L --> T:staging
+  staging:R --> L:pending
+  pending:B <--> T:review
+```
+
+#### Advantages and Disadvantages
+
+Advantages:
+
+- PaddleOCR has no license fee.
+- The team decides which fields to extract and how documents are interpreted.
+- Models can be chosen and replaced independently.
+- With a self-hosted LLM, invoice recognition no longer depends on a proprietary AI provider.
+- Clerks work in F&O, the same way as in Option B.
+
+Disadvantages:
+
+- It takes the most engineering effort of the three options.
+- The team has to host, monitor, and update the models itself.
+- Infrastructure and LLM inference still cost money, especially when GPUs are needed.
+- An LLM provides no built-in confidence scores, so the team has to define its own rules for sending invoices to review.
+
+## Comparing the Architectures
+
+| Dimension                 | Invoice Capture           | Document Intelligence      | PaddleOCR + LLM             |
+| ------------------------- | ------------------------- | -------------------------- | --------------------------- |
+| Invoice recognition       | AI Builder                | Managed Azure AI           | Open-source OCR             |
+| Interpretation            | Native recognition logic  | Prebuilt invoice model     | Configurable LLM            |
+| AI validation             | Additional AI service     | Additional AI service      | Independent AI validation   |
+| Integration               | Native F&O integration    | Azure integration services | Azure integration services  |
+| Exception review          | Invoice Capture interface | F&O                        | F&O                         |
+| Invoice creation          | Native transfer           | Standard data entities     | Standard data entities      |
+| PDF storage               | Dataverse and F&O         | Azure Blob Storage and F&O | Azure Blob Storage and F&O  |
+| Infrastructure management | Mostly Microsoft          | Mostly Microsoft           | Customer-managed AI runtime |
+| Technology flexibility    | Lower                     | Medium                     | Higher                      |
+| Microsoft dependency      | Highest                   | High                       | Lower                       |
+
+The main difference is who owns what. In Option A, Microsoft owns nearly everything up to the pending invoice. In Option B, the organization takes over the flow between recognition and F&O. In Option C, it also takes over recognition and interpretation.
+
+From the pending invoice onward, all three are the same. And even Option C still runs on Azure and ends in Dynamics 365, so its independence is relative.
+
+## What to Consider Before Deciding
+
+At the beginning, I mentioned that an architect should look at a solution from several perspectives before recommending it. Knowing how each option works is only the first part. Next, I would compare how much effort it takes to build, what it costs over time, who will support it, and how much room it leaves for change.
+
+### Implementation Complexity
+
+For a standard scenario, I expect Invoice Capture to be the simplest to implement. Most of the work is configuration, because intake, derivation, review, and transfer already exist. The exception in this example is the mandatory AI validation, which adds some integration work and uncertainty.
+
+With Document Intelligence, recognition is ready to use, but the team has to build everything around it. That includes finding the right vendor, linking invoice lines to PO lines, and importing the result. PaddleOCR needs all of that as well, plus model hosting and the prompts that tell the LLM what to extract. Before choosing either custom option, I would check whether the team has the skills and the time for that work.
+
+### Cost Considerations
+
+The price of recognition is one line in the budget. Total cost also includes AI validation, LLM inference, Azure infrastructure, development, maintenance, monitoring, and the time people spend correcting invoices.
+
+According to Microsoft Learn, Dynamics 365 Finance customers get 100 Invoice Capture transactions per tenant per month. Additional capacity is listed at USD 300 for 1,000 transactions per month. Unused transactions expire, so you have to buy for your peak month [2]. Users without a full Finance license also need a Power Apps license. The actual price depends on your agreement, and the standard functionality can save money on development and maintenance.
+
+Document Intelligence is billed per page. The pay-as-you-go list price for prebuilt models in the East US region is USD 10 per 1,000 pages [6]. On top of that come the Azure integration services and the AI validation, which is typically billed per token in Azure OpenAI.
+
+PaddleOCR has no OCR license fee, so its running cost depends on how you host it. Processing on CPUs may be economical for some workloads, while a dedicated GPU can raise costs significantly. For the LLM, you either pay per token through a managed service or pay for the compute that runs your own model.
+
+These figures were checked in December 2026. They aren't directly comparable: Invoice Capture charges per invoice and includes derivation, review, and transfer, while Document Intelligence charges per page for recognition only.
+
+The cheapest recognition engine doesn't necessarily give the lowest total cost of ownership. At moderate volumes, engineering and maintenance can outweigh any savings on recognition. A small change in how many invoices need human review can matter more than the entire OCR bill.
+
+### Maintenance and Operations
+
+| Responsibility                 | Invoice Capture                                     | Document Intelligence                                                     | PaddleOCR + LLM                           |
+| ------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
+| Product and model updates      | Microsoft releases updates; you apply and test them | Microsoft updates the service; you track model retirements for validation | You choose, test, and deploy every update |
+| Infrastructure and patching    | Microsoft                                           | Microsoft                                                                 | You patch containers and runtimes         |
+| Error handling and integration | Mostly standard; you own the AI extension           | You                                                                       | You                                       |
+| Recognition monitoring         | You                                                 | You                                                                       | You, including prompts                    |
+| Typical support owner          | Functional administrator                            | Integration team                                                          | Integration and AI engineers              |
+
+Managed services remove some work, but someone in the organization still owns the outcome. Invoice Capture customers are expected to stay current with updates, and models hosted in Microsoft Foundry follow a retirement lifecycle. Every option needs an owner who watches failures and recognition quality.
+
+### Flexibility and Vendor Lock-In
+
+Invoice Capture saves effort because Microsoft has already made most of the design decisions. The price for that is less influence over how invoices are processed. Document Intelligence lets you shape the flow yourself, and PaddleOCR extends that control to recognition. A self-hosted LLM can also reduce your reliance on a proprietary model provider.
+
+If you go with a custom option and want to keep the door open, have the recognition step produce a standard invoice format that the rest of the integration reads. Switching engines later will still need testing, because each one handles confidence scores and invoice lines differently.
+
+Every step toward independence adds something your team has to operate. Since F&O remains a Microsoft dependency in all three designs, I would only pay for that independence when it serves a real goal.
+
+### Summary Comparison
+
+| Criterion                                      | Invoice Capture    | Document Intelligence | PaddleOCR + LLM     |
+| ---------------------------------------------- | ------------------ | --------------------- | ------------------- |
+| Implementation effort                          | Low                | Medium                | High                |
+| Initial investment                             | Low                | Medium                | High                |
+| Recognition operating cost                     | Contract-dependent | Low                   | Requires validation |
+| Maintenance effort                             | Low                | Medium                | High                |
+| Technical flexibility                          | Low                | Medium                | High                |
+| Vendor dependency                              | High               | High                  | Medium              |
+| Integration complexity                         | Low                | Medium                | Medium              |
+| Scalability                                    | Medium             | High                  | Requires validation |
+| Customization potential                        | Low                | Medium                | High                |
+| Fit for a standard Dynamics 365 implementation | High               | Medium                | Low                 |
+
+This is my qualitative judgment, and your circumstances may shift it. For Invoice Capture, the low effort ratings assume the AI validation gate turns out to be straightforward. I rated its scalability medium because Power Platform throttling limits throughput.
+
+## Which Architecture Would I Choose?
+
+All three options could support this process. The right one depends on priorities. Cost matters, together with existing skills, infrastructure, support capacity, and the timeline. Whatever I lean toward, I would test recognition and exception handling on real supplier invoices.
+
+### Recommendations by Priority
+
+| Business priority                    | Preferred approach                       | Reason                                                  |
+| ------------------------------------ | ---------------------------------------- | ------------------------------------------------------- |
+| Fastest implementation               | Invoice Capture                          | Most native functionality                               |
+| Least custom development             | Invoice Capture                          | Existing integration and review                         |
+| Managed recognition with flexibility | Document Intelligence                    | Managed AI with custom orchestration                    |
+| Predictable recognition consumption  | Document Intelligence                    | Published per-page pricing                              |
+| Maximum recognition customization    | PaddleOCR + LLM                          | Control over document processing                        |
+| Less dependence on Microsoft AI      | PaddleOCR + LLM                          | Open-source recognition and optional self-hosted models |
+| Minimal AI infrastructure upkeep     | Invoice Capture or Document Intelligence | Managed recognition                                     |
+| Reusable custom architecture         | Document Intelligence or PaddleOCR + LLM | Control over integration design                         |
+
+These are architectural preferences. They say nothing proven about relative performance.
+
+### My Preferred Starting Point
+
+For a typical Dynamics 365 Finance customer looking for an alternative to Invoice Capture, I would start with Azure Document Intelligence, independent AI validation, and standard F&O processing.
+
+I like the balance it offers. There is no OCR infrastructure to maintain, per-page pricing can suit moderate volumes, and the development effort stays manageable compared with hosting the models yourself. Responsibilities are also easy to divide. Microsoft looks after the recognition service, and the team looks after its own validation and integration logic.
+
+Inside F&O, the design relies on standard data entities, attachments, and AP automation. And if the recognition step is kept separate from the rest of the integration, the customer could move to PaddleOCR later without redesigning the whole process.
+
+This recommendation is provisional. It assumes Document Intelligence reads the customer's invoices well enough and that exception review in F&O works without excessive customization. If either assumption fails, my choice may change.
+
+## References
+
+1. [Automated vendor invoicing processes overview](https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/auto-vendr-invc-process) - Microsoft Learn
+2. [Invoice capture solution](https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-overview) - Microsoft Learn
+3. [Document Intelligence invoice model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0) - Microsoft Learn
+4. [Import data for vendor invoices in Dynamics 365 projects](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/import-vendor-invoices) - Microsoft Learn
+5. [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) - PaddlePaddle on GitHub
+6. [Azure Document Intelligence pricing](https://azure.microsoft.com/en-us/pricing/details/document-intelligence/) - Microsoft Azure

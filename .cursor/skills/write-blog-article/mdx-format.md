@@ -96,6 +96,21 @@ Copy images the user provides to `public/static/images/blogs/<slug>/`. Use file 
 
 All three props are required. Add `width={200}` and `height={200}` only to shrink a small image such as a logo. Do not generate images or hotlink them from other sites unless the user asks.
 
+## Diagrams
+
+Draw diagrams in a `mermaid` code block. The build renders them in the site's style. Follow the [create-mermaid-diagram](../create-mermaid-diagram/SKILL.md) skill for diagram types, classes, and templates.
+
+````md
+```mermaid caption="Order intake from the web shop to Dynamics 365"
+flowchart LR
+  accTitle: Order intake
+  accDescr: The web shop sends orders to Dynamics 365.
+  shop("Web shop"):::external --> erp("Dynamics 365"):::erp
+```
+````
+
+Check diagrams with `yarn check:diagrams data/blog/<slug>.mdx`. The MDX pitfalls below don't apply inside the block.
+
 ## Attachments
 
 Copy files to `public/static/attachments/` and list them in the frontmatter:

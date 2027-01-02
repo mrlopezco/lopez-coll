@@ -73,6 +73,14 @@ yarn contentlayer2 build
 
 Give the agent the path to a screenshot, diagram, or downloadable file and say where it belongs. It copies images to `public/static/images/blogs/<slug>/` and downloads to `public/static/attachments/`, then adds them to the article.
 
+## Add diagrams
+
+The agent adds Mermaid diagrams to new articles on its own, especially swimlane diagrams for business processes. You can also ask for a diagram, or type `/create-mermaid-diagram` and describe what it should show. The agent picks a suitable diagram type, such as a swimlane for a business process or an icon-based architecture diagram for a solution architecture, and adds it to the article as a `mermaid` code block.
+
+All diagrams share the site's colors and font and adapt to light and dark mode. Readers can open them full screen and zoom in.
+
+If you edit a diagram yourself, check it with `yarn check:diagrams` and then run `yarn contentlayer2 build`. Use the shared classes, such as `:::custom`, to color elements. Custom colors and styling stop the build.
+
 ## Write a series
 
 Ask for a series and describe the parts you have in mind. The agent proposes an outline first. Once you agree, it drafts the parts in order and links them together.
@@ -102,6 +110,11 @@ The skill's instructions are in `.cursor/skills/write-blog-article/`:
 - [style-guide.md](../.cursor/skills/write-blog-article/style-guide.md): voice, structure, length, SEO, and reference posts.
 - [mdx-format.md](../.cursor/skills/write-blog-article/mdx-format.md): the file template, headings, tags, and images.
 
+The rules for diagrams are in `.cursor/skills/create-mermaid-diagram/`:
+
+- [SKILL.md](../.cursor/skills/create-mermaid-diagram/SKILL.md): the workflow, type selection, and shared classes.
+- [diagram-types.md](../.cursor/skills/create-mermaid-diagram/diagram-types.md): conventions and a template for each diagram type.
+
 Edit these files to change the behavior for all future articles.
 
 ## Troubleshooting
@@ -109,4 +122,5 @@ Edit these files to change the behavior for all future articles.
 - **`/write-blog-article` doesn't appear:** Check that this repository is open in the workspace, then start a new chat.
 - **The preview shows an old version or a 404:** Run `yarn contentlayer2 build`.
 - **The agent says Microsoft Learn is unavailable:** Check the MCP setup above, or let the agent use web search on learn.microsoft.com for this article.
+- **The build fails with a Mermaid error:** Run `yarn check:diagrams` to see the file and line, then fix the diagram.
 - **Warnings about `punycode` or `baseUrl`:** These are harmless.
